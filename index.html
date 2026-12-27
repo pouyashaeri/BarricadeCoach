@@ -41,7 +41,9 @@ select{font-size:11px;padding:6px 6px;max-width:100%}
 .swap{animation:swapIn .45s cubic-bezier(.2,.8,.2,1) both}
 @media (display-mode:standalone){main{padding-top:calc(env(safe-area-inset-top) + 20px)}}
 @media (prefers-reduced-motion:reduce){#glider,.master{transition:none}.swap{animation:none}}
-.settings{margin-bottom:6px}
+.settings{margin-bottom:6px;justify-content:flex-start}
+.settings select{flex:1}
+#level{flex:1.5!important}
 #level{color:#ffda89;background:#32291a;border-color:#71572c}
 label{display:flex;align-items:center;gap:5px;font-size:11px;color:#c2d1e5}
 input{accent-color:#659fff;width:14px;height:14px;margin:0}
@@ -127,7 +129,6 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 <div class="row settings" id="settings">
 <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option selected>♛ Unbeatable</option></select>
 <select id="budget"><option value="500">Fast</option><option value="3000" selected>3 sec</option><option value="6000">6 sec</option><option value="15000">15 sec</option></select>
-<label><input id="coach" type="checkbox" checked>Coach</label>
 </div>
 <div id="training" hidden>
 <select id="filter" onchange="randomPuzzle()"><option value="0">All puzzles · Random</option><option value="1">Level 1 · Moves and jumps</option><option value="2">Level 2 · Wall efficiency</option><option value="3">Level 3 · Defensive tactics</option><option value="4">Level 4 · Your previous games</option></select>
@@ -221,7 +222,7 @@ function say(title,text,info="",extra=""){
 $("best").textContent=title;$("reason").textContent=text;$("info").textContent=info;$("feedback").textContent=extra;
 }
 function analyze(){
-if(tab!==0||over||turn||!$("coach").checked)return;
+if(tab!==0||over||turn)return;
 best=null;say("Analyzing…","You can play while the coach evaluates your position.","",review);
 search(0,r=>{
 best=r.a;if(best===null)return;
@@ -465,7 +466,7 @@ let tipTitle="",tipBody="",wantTip=false;
 function tip(){
 if(tab===0){
 if(over)return;
-if(best===null){wantTip=true;teacher("Studying the position…","One moment while I look for your best move.");if(!$("coach").checked)$("coach").click();return}
+if(best===null){wantTip=true;teacher("Studying the position…","One moment while I look for your best move.");return}
 teacher(tipTitle,tipBody);
 }else if(tab===1)teacher("A hint",puzzle[5]);
 else teacher("A hint",explanation());
@@ -478,7 +479,7 @@ function hint(){
 if(over||busy)return;
 let a;
 if(tab===0){
-if(best===null){pending=true;if(!$("coach").checked)$("coach").click();return}
+if(best===null){pending=true;return}
 a=best;
 }else{
 hints++;
@@ -589,7 +590,6 @@ $("confirm").hidden=!proposed||!!drag||auto;
 for(let o of ["M","H","V"]){$(o).classList.toggle("active",mode===o);$(o).disabled=busy||!!over||auto||(o!=="M"&&!S.n[0])}
 $("hint").disabled=busy||!!over||auto;$("undo").disabled=tab===0?!stack.length&&!preview:tab===2?!step&&!preview:false;
 $("continue").disabled=auto;$("level").disabled=$("budget").disabled=busy;
-$("advice").hidden=tab===0&&!$("coach").checked;
 $("pathButton").style.color=paths?"#79baff":"#e4edff";
 let vals=tab===1?[solved,streak,xp]:[tab===0?(base===7?7:base)+Math.ceil((log.length-(base===7?1:0))/2):step,E.dist(S,1)-E.dist(S,0),S.n[0]-S.n[1]];
 let labels=tab===1?["Solved","First-try streak","XP"]:["Your moves","Route advantage","Wall advantage"];
@@ -600,7 +600,6 @@ $("label"+(k+1)).textContent=labels[k];
 });
 if(tab!==0)record();
 }
-$("coach").onchange=()=>{if(!busy&&!over){cancelSearch();best=null;if($("coach").checked)analyze();else pending=false}draw()};
 $("budget").onchange=()=>{if(!busy&&!over)analyze()};
 newGame();
 </script>
