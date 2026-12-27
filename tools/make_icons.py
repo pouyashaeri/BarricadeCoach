@@ -1,29 +1,43 @@
-# Draws the app icons from the header logo. Run: python tools/make_icons.py
+# Draws the app icons: a pawn standing on a wall, centred and symmetrical.
+# Run: python tools/make_icons.py
 from PIL import Image, ImageDraw
 
+def lerp(a, b, t):
+    return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
+
 def icon(size, out):
-    S = size * 4  # draw big, then shrink for smooth edges
+    S = size * 4  # draw big, shrink for smooth edges
     img = Image.new("RGB", (S, S))
     px = img.load()
-    c0, c1 = (0x32, 0x5a, 0x94), (0x18, 0x2e, 0x4e)
+    top, bot = (0x36, 0x62, 0x9e), (0x14, 0x26, 0x44)
     for yy in range(S):
+        row = lerp(top, bot, yy / S)
         for xx in range(S):
-            t = (xx + yy) / (2 * S)
-            px[xx, yy] = tuple(int(a + (b - a) * t) for a, b in zip(c0, c1))
+            px[xx, yy] = row
     d = ImageDraw.Draw(img)
-    k = S * 0.60 / 28          # logo fills the middle 60%, safe for maskable icons
-    ox = oy = S * 0.20
-    P = lambda a, b: (ox + a * k, oy + b * k)
-    w = int(3 * k)
-    line = (0xa4, 0xca, 0xff)
-    for (a, b) in [((3, 4), (16, 4)), ((23, 4), (23, 19)), ((4, 24), (23, 24))]:
-        d.line([P(*a), P(*b)], fill=line, width=w)
-        for e in (a, b):
-            x, y = P(*e)
-            d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=line)
-    x, y = P(10, 14)
-    r = 5 * k
-    d.ellipse([x - r, y - r, x + r, y + r], fill="white")
+    cx = S / 2
+
+    # wall: one wide rounded bar, centred (inside the maskable safe zone)
+    ww, wh = S * 0.54, S * 0.105
+    r = S * 0.15
+    gap = S * 0.05
+    group = 2 * r + gap + wh
+    by = (S - group) / 2 + r          # pawn centre
+    wy = by + r + gap                 # wall top
+    d.rounded_rectangle([cx - ww / 2, wy, cx + ww / 2, wy + wh], radius=wh / 2, fill=(0xa4, 0xca, 0xff))
+
+    # pawn: shaded ball resting on the wall, same centre line
+    ball = Image.new("RGB", (int(2 * r), int(2 * r)))
+    bp = ball.load()
+    n = int(2 * r)
+    for yy in range(n):
+        for xx in range(n):
+            dist = (((xx - n * 0.35) ** 2 + (yy - n * 0.28) ** 2) ** 0.5) / n
+            bp[xx, yy] = lerp((255, 255, 255), (0xb8, 0xd6, 0xff), min(1, dist * 1.3))
+    mask = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, n - 1, n - 1], fill=255)
+    img.paste(ball, (int(cx - r), int(by - r)), mask)
+
     img.resize((size, size), Image.LANCZOS).save(out)
 
 icon(180, "icons/apple-touch-icon.png")
