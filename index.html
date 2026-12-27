@@ -96,6 +96,8 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 #ghost{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%);border-radius:10px;background:#76afff}
 #training select{width:100%;margin-bottom:5px}
 #filterRow{margin-bottom:5px}
+#lessonSelect{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+#lessonSelect select{margin-bottom:0;min-width:0;flex:1}
 #filterRow select{margin-bottom:0}
 #question{font-size:12px;color:#deeaff}
 #tag{font-weight:700;font-size:11px;color:var(--gold)}
@@ -125,7 +127,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 </head>
 <body>
 <main>
-<div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2a3a55"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button class="nextBtn" id="nextCard" onclick="randomPuzzle()" aria-label="Next puzzle" title="Next puzzle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
+<div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2a3a55"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button class="nextBtn" id="nextCard" onclick="nextTraining()" aria-label="Next puzzle" title="Next puzzle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
 <header>
 <div class="brand"><div class="logo"><svg width="27" height="27" viewBox="0 0 28 28"><path d="M3 4H16M23 4V19M4 24H23" stroke="#a4caff" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="14" r="5" fill="white"/></svg></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
 <div class="actions"><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip">💡</button><button id="new" onclick="newGame()">＋ New Game</button></div>
@@ -143,10 +145,10 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 <select id="budget"><option value="500">Fast</option><option value="3000" selected>3 sec</option><option value="6000">6 sec</option><option value="15000">15 sec</option></select>
 </div>
 <div id="training" hidden>
-<div class="row" id="filterRow"><select id="filter" onchange="randomPuzzle()"><option value="0">All puzzles · Random</option><option value="1">Level 1 · Moves and jumps</option><option value="2">Level 2 · Wall efficiency</option><option value="3">Level 3 · Defensive tactics</option><option value="4">Level 4 · Your previous games</option></select><button class="nextBtn" id="nextTop" onclick="randomPuzzle()" aria-label="Next puzzle" title="Next puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button></div>
+<div class="row" id="filterRow"><select id="filter" onchange="randomPuzzle()"><option value="0">All puzzles · Random</option><option value="1">Level 1 · Moves and jumps</option><option value="2">Level 2 · Wall efficiency</option><option value="3">Level 3 · Defensive tactics</option><option value="4">Level 4 · Your previous games</option></select><button class="nextBtn" id="nextTop" onclick="nextTraining()" aria-label="Next puzzle" title="Next puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button></div>
 <div id="lessonSelect" hidden>
 <select id="chapter" onchange="lesson(false)"><option>01 · Central jump timing</option><option>02 · Escape an opening wall</option><option>03 · Break the final blockade</option><option>04 · Build the winning maze</option></select>
-<select id="branch" onchange="lesson(true)"></select>
+<select id="branch" onchange="lesson(true)"></select><button class="nextBtn" onclick="nextTraining()" aria-label="Next step" title="Play this step, then continue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
 </div>
 <section class="panel" id="trainPanel">
 <div class="row"><span id="trainingLabel" class="kicker"></span><span id="tag"></span></div>
@@ -231,6 +233,7 @@ worker.postMessage([S,i,ms,lv]);
 }catch(e){fallback()}
 }
 function say(title,text,info="",extra=""){
+if(tab===2&&title!=="Guided training"){teacher(title,text);lessonNote=title.startsWith("Try another")?"":title+" — "+text}
 if(tab===1&&title!=="Your challenge"){teacher(title,text+(info?"  "+info:""));if(title.startsWith("Correct"))for(let id of ["nextTop","nextCard"])$(id).classList.add("pulse")}
 $("best").textContent=title;$("reason").textContent=text;$("info").textContent=info;$("feedback").textContent=extra;
 }
@@ -309,7 +312,7 @@ for(let k=0;k<4;k++)$("tab"+k).classList.toggle("active",k===tab);
 let gl=$("glider");if(gl.style.getPropertyValue("--i")!==String(tab)){gl.style.setProperty("--i",tab)}
 $("arena").hidden=tab===3;$("school").hidden=tab!==3;
 $("settings").hidden=tab!==0;$("training").hidden=tab===0;
-$("filterRow").hidden=tab!==1;$("nextCard").hidden=tab!==1;$("trainPanel").hidden=tab===1;$("advice").hidden=tab===1;$("lessonSelect").hidden=tab!==2;
+$("filterRow").hidden=tab!==1;$("nextCard").hidden=tab!==1&&tab!==2;$("trainPanel").hidden=tab===1||tab===2;$("advice").hidden=tab===1||tab===2;$("lessonSelect").hidden=tab!==2;
 $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
 $("redName").textContent=tab===0?"Red · AI":"Red · Opponent";
@@ -443,6 +446,7 @@ $("title").textContent=$("chapter").selectedOptions[0].textContent;
 $("question").textContent=over?"You completed this example. Try the alternative opponent response.":explanation();
 $("fill").style.width=100*step/Math.ceil(line.length/2)+"%";
 $("continue").textContent=over?(branch?"Next chapter →":"Alternative response →"):"Show and play this move →";
+teacher($("chapter").selectedOptions[0].textContent+" · "+(over?"Victory":"Turn "+(step+1)+" / "+Math.ceil(line.length/2)),(lessonNote?lessonNote+"  ":"")+(over?"You completed this example. Try the alternative opponent response.":explanation()));lessonNote="";
 }
 function lessonMove(a,z){
 let required=line[step*2];
@@ -478,7 +482,7 @@ if(!over){act(code(line[step*2]));return}
 if(!branch){$("branch").selectedIndex=1;lesson(true)}
 else{$("chapter").selectedIndex=(chapter+1)%4;lesson(false)}
 }
-let tipTitle="",tipBody="",tipOn=false;
+let tipTitle="",tipBody="",tipOn=false,lessonNote="";
 function setTip(on){tipOn=on;$("tipBtn").classList.toggle("on",on)}
 function tip(){
 if(tab===0){
