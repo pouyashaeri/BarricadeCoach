@@ -33,7 +33,6 @@ button:disabled{opacity:.35;cursor:default}
 button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease}
 @media (hover:hover){
 button:not(:disabled):hover{transform:scale(1.04);filter:brightness(1.2);box-shadow:0 0 14px #78b5ff55,0 0 0 1px #78b5ff55}
-button:not(:disabled):active{transform:scale(.97)}
 #new:not(:disabled):hover{box-shadow:0 0 18px #4d87dfcc,0 0 0 1px #9cc2ff;filter:brightness(1.25)}
 .dd>button:not(:disabled):hover{transform:none;box-shadow:0 0 12px #78b5ff44,0 0 0 1px #78b5ff55}
 .ddlist button:hover{transform:none;box-shadow:none;filter:none}
@@ -41,6 +40,12 @@ button:not(:disabled):active{transform:scale(.97)}
 #mclose:hover{transform:rotate(90deg)}
 .nextBtn:not(:disabled):hover{box-shadow:0 6px 18px #3b8cffaa,inset 0 1px 0 #ffffff66}
 }
+button:not(:disabled):active{transform:scale(.96);filter:brightness(1.25);box-shadow:0 0 16px #78b5ffaa,0 0 0 1px #9cc2ff}
+#new:not(:disabled):active{box-shadow:0 0 20px #4d87dfdd,0 0 0 1px #9cc2ff}
+.tabs button:active{transform:none;box-shadow:none}
+.dd>button:not(:disabled):active{transform:none}
+.ddlist button:active{transform:none;box-shadow:none;filter:none;background:#2a4166;color:#fff}
+.nextBtn:active{filter:brightness(1.25)}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none!important}}
 select{font-size:11px;padding:6px 6px;max-width:100%}
 .dd{position:relative;flex:1;min-width:0}
