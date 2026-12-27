@@ -21,7 +21,8 @@ body{margin:0;background:radial-gradient(ellipse at top,#192b43,#0b111b 65%) fix
 main{max-width:550px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
 .row,header,.player{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{background:linear-gradient(145deg,#325a94,#182e4e);border:1px solid #456da1;border-radius:10px;width:32px;height:32px;display:grid;place-items:center}
+.logo{width:32px;height:32px;border-radius:8px;overflow:hidden;flex:none}
+.logo img{display:block;width:100%;height:100%}
 h1{font-size:17px;letter-spacing:-.6px;margin:0;position:relative;top:1px}
 .brand small{display:block;position:relative;top:-2px}
 h1 span{color:var(--blue)}
@@ -131,7 +132,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 <main>
 <div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2a3a55"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
 <header>
-<div class="brand"><div class="logo"><svg width="27" height="27" viewBox="0 0 28 28"><path d="M3 4H16M23 4V19M4 24H23" stroke="#a4caff" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="14" r="5" fill="white"/></svg></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
+<div class="brand"><div class="logo"><img src="icons/icon-192.png" alt="Barricade Coach" width="32" height="32"></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
 <div class="actions"><button id="infoBtn" onclick="showInfo()" aria-label="About this puzzle" title="About this puzzle" hidden>i</button><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip">💡</button><button id="new" onclick="newGame()">＋ New Game</button></div>
 </header>
 <div class="tabs">
