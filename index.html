@@ -2,20 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Barricade Pro</title>
 <meta name="theme-color" content="#182e4e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Barricade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--blue:#78b5ff;--green:#69e6b4;--gold:#ffda8e;--red:#ff8792;--muted:#91a7c2}
-body{margin:0;background:radial-gradient(ellipse at top,#192b43,#0b111b 65%);color:#edf3ff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-main{max-width:550px;margin:auto;padding:8px 10px 16px}
+html{background:#0b111b}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0e1623;z-index:200;pointer-events:none}
+body{margin:0;background:radial-gradient(ellipse at top,#192b43,#0b111b 65%) fixed #0b111b;color:#edf3ff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:550px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
 .row,header,.player{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{background:linear-gradient(145deg,#325a94,#182e4e);border:1px solid #456da1;border-radius:10px;width:32px;height:32px;display:grid;place-items:center}
@@ -88,7 +91,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 #lessonButtons button{flex:1;font-size:12px}
 .rule h3{font-size:14px;margin:0 0 5px}
 .foot{font-size:10px;color:#7e94b2;line-height:1.5;margin-top:10px}
-.master{position:fixed;top:10px;left:50%;width:min(526px,calc(100vw - 20px));z-index:100;display:flex;align-items:flex-start;gap:11px;padding:11px 12px;background:linear-gradient(120deg,#33280f,#1c2231);border:1px solid #8a6d2b;border-radius:15px;box-shadow:0 10px 30px #000c;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-18px) scale(.97);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .4s}
+.master{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;width:min(526px,calc(100vw - 20px));z-index:100;display:flex;align-items:flex-start;gap:11px;padding:11px 12px;background:linear-gradient(120deg,#33280f,#1c2231);border:1px solid #8a6d2b;border-radius:15px;box-shadow:0 10px 30px #000c;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-18px) scale(.97);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .4s}
 .master.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .master svg{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #d9b45a}
 .master b{display:block;font-size:11px;letter-spacing:1.4px;color:#e8c36a;font-weight:800}
