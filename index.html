@@ -29,6 +29,8 @@ button,select,textarea{font:600 12px system-ui;background:#1b283b;color:#e5efff;
 button:active{background:#33527e}
 button:disabled{opacity:.35;cursor:default}
 select{font-size:11px;padding:6px 6px;max-width:100%}
+.actions{display:flex;align-items:center;gap:6px}
+#tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
 #new{background:#285da9;border-color:#4d87df;color:white;padding:7px 10px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#101824;border:1px solid #29384d;padding:3px;border-radius:11px;gap:3px;margin:8px 0 7px}
 .tabs{position:relative;overflow:hidden}
@@ -112,7 +114,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 <div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2a3a55"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
 <header>
 <div class="brand"><div class="logo"><svg width="27" height="27" viewBox="0 0 28 28"><path d="M3 4H16M23 4V19M4 24H23" stroke="#a4caff" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="14" r="5" fill="white"/></svg></div><div><h1>Barricade <span>Pro</span></h1><small>4.0 · PLAY & ACADEMY</small></div></div>
-<button id="new" onclick="newGame()">＋ New Game</button>
+<div class="actions"><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip">💡</button><button id="new" onclick="newGame()">＋ New Game</button></div>
 </header>
 <div class="tabs">
 <i id="glider"></i>
@@ -228,7 +230,7 @@ let why=typeof best==="number"?(E.goal(best,0)?"Win immediately by reaching rank
 if(r.outcome!==undefined)why=["Red can force a win","Draw with best play","Blue can force a win"][r.outcome+1]+(r.plies?" in "+r.plies+" individual moves.":".");
 if(r.reply!==undefined)why+=" Watch for "+fmt(r.reply)+" in reply.";
 say(typeof best==="number"?"Move to "+fmt(best):"Place "+best,why,r.why+(r.depth?" · Depth "+r.depth:"")+(r.nodes?" · "+r.nodes.toLocaleString()+" evaluations":""),review);
-teacher(typeof best==="number"?"Move to "+fmt(best):"Place wall "+best,why);
+tipTitle=typeof best==="number"?"Move to "+fmt(best):"Place wall "+fmt(best);tipBody=why;if(wantTip){wantTip=false;teacher(tipTitle,tipBody)}
 if(pending){pending=false;hint()}
 });
 }
@@ -459,6 +461,15 @@ if(!over){act(code(line[step*2]));return}
 if(!branch){$("branch").selectedIndex=1;lesson(true)}
 else{$("chapter").selectedIndex=(chapter+1)%4;lesson(false)}
 }
+let tipTitle="",tipBody="",wantTip=false;
+function tip(){
+if(tab===0){
+if(over)return;
+if(best===null){wantTip=true;teacher("Studying the position…","One moment while I look for your best move.");if(!$("coach").checked)$("coach").click();return}
+teacher(tipTitle,tipBody);
+}else if(tab===1)teacher("A hint",puzzle[5]);
+else teacher("A hint",explanation());
+}
 function teacher(title,text){
 $("mtitle").textContent=title;$("mbody").textContent=text;$("master").classList.add("show");
 }
@@ -469,14 +480,12 @@ let a;
 if(tab===0){
 if(best===null){pending=true;if(!$("coach").checked)$("coach").click();return}
 a=best;
-teacher(typeof a==="number"?"Move to "+fmt(a):"Place wall "+fmt(a),$("reason").textContent);
 }else{
 hints++;
 if(hints===1){say("Strategic hint",tab===1?puzzle[5]:explanation());return}
 a=tab===1?solutions()[0]:code(line[step*2]);
 if(a===undefined)return;
 say("Suggested move · "+fmt(a),tab===1?puzzle[5]:explanation());
-teacher("Next move · "+fmt(a),tab===1?puzzle[5]:explanation());
 }
 act(a);
 }
