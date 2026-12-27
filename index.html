@@ -313,7 +313,7 @@ function layout(){
 for(let k=0;k<4;k++)$("tab"+k).classList.toggle("active",k===tab);
 let gl=$("glider");if(gl.style.getPropertyValue("--i")!==String(tab)){gl.style.setProperty("--i",tab)}
 $("arena").hidden=tab===3;$("school").hidden=tab!==3;
-$("settings").hidden=tab!==0;$("infoBtn").hidden=tab!==1;$("new").hidden=tab===1;$("training").hidden=tab===0;
+$("settings").hidden=tab!==0;$("infoBtn").hidden=tab!==1&&tab!==2;$("new").hidden=tab===1||tab===2;$("training").hidden=tab===0;
 $("filterRow").hidden=tab!==1;$("trainPanel").hidden=tab===1||tab===2;$("advice").hidden=tab===1||tab===2;$("lessonSelect").hidden=tab!==2;
 $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
@@ -416,7 +416,7 @@ function lesson(keep){
 stopAuto();chapter=$("chapter").selectedIndex;
 if(!keep)$("branch").innerHTML=branches[chapter].map(t=>"<option>"+t+"</option>").join("");
 branch=$("branch").selectedIndex;line=lines[chapter][branch].split(" ");step=0;S=E.fresh();log=[];turn=0;busy=false;over="";hints=0;paths=false;clear();
-lessonUI();say("Guided training","Follow the instructions above the board. Demonstrate plays the entire example.");draw();
+$("master").classList.remove("show");lessonNote="";lessonUI();say("Guided training","Follow the instructions above the board. Demonstrate plays the entire example.");draw();
 }
 function explanation(){
 let k=step,t=line[k*2];
@@ -447,7 +447,7 @@ $("title").textContent=$("chapter").selectedOptions[0].textContent;
 $("question").textContent=over?"You completed this example. Try the alternative opponent response.":explanation();
 $("fill").style.width=100*step/Math.ceil(line.length/2)+"%";
 $("continue").textContent=over?(branch?"Next chapter →":"Alternative response →"):"Show and play this move →";
-teacher($("chapter").selectedOptions[0].textContent+" · "+(over?"Victory":"Turn "+(step+1)+" / "+Math.ceil(line.length/2)),(lessonNote?lessonNote+"  ":"")+(over?"You completed this example. Try the alternative opponent response.":explanation()));lessonNote="";
+
 }
 function lessonMove(a,z){
 let required=line[step*2];
@@ -495,7 +495,10 @@ else teacher(tipTitle,tipBody);
 }else if(tab===1)teacher("A hint",puzzle[5]);
 else teacher("A hint",explanation());
 }
-function showInfo(){if(tab===1)teacher("Level "+puzzle[0]+" · "+puzzle[1],puzzle[3])}
+function showInfo(){
+if(tab===1)teacher("Level "+puzzle[0]+" · "+puzzle[1],puzzle[3]);
+else if(tab===2)teacher($("chapter").selectedOptions[0].textContent+" · "+(over?"Victory":"Turn "+(step+1)+" / "+Math.ceil(line.length/2)),(lessonNote?lessonNote+"  ":"")+(over?"You completed this example. Try the alternative opponent response.":explanation()));
+}
 function teacher(title,text){
 $("mtitle").textContent=title;$("mbody").textContent=text;$("master").classList.add("show");
 }
