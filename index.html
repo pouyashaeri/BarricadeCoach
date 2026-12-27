@@ -48,13 +48,13 @@ input{accent-color:#659fff;width:14px;height:14px;margin:0}
 .distance strong{font-size:17px;line-height:1.1;display:block}
 #board{display:block;width:100%;max-height:50vh;margin:4px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #status{text-align:center;padding:4px 0;min-height:22px;font-size:12px;font-weight:650;color:var(--blue)}
-.controls,.tools{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:5px}
+.controls,.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .controls button{height:40px;display:flex;align-items:center;flex-direction:row;justify-content:center;gap:7px;font-size:11px;padding:3px;user-select:none;-webkit-user-select:none}
 .controls b{font-size:15px;color:#78b1ff;line-height:1}
 .controls .active{background:#244775;border-color:#5c9bf8}
 .drag{touch-action:none;cursor:grab;-webkit-touch-callout:none}
-.tools{grid-template-columns:1fr 1.4fr 1fr;margin:6px 0}
-.tools button{padding:8px 4px;font-size:11px}
+.tools{margin:6px 0}
+.tools button{height:40px;padding:3px;font-size:11px;white-space:nowrap}
 #hint{background:#322b1e;border-color:#5e4e2e;color:#fbd68d}
 #confirm{width:100%;margin-top:5px;background:#164932;color:#8bedc1;border-color:#34835f}
 .help{text-align:center;font-size:10px;color:#88a0bf;margin:4px 0}
