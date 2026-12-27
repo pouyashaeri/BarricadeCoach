@@ -218,6 +218,7 @@ let why=typeof best==="number"?(E.goal(best,0)?"Win immediately by reaching rank
 if(r.outcome!==undefined)why=["Red can force a win","Draw with best play","Blue can force a win"][r.outcome+1]+(r.plies?" in "+r.plies+" individual moves.":".");
 if(r.reply!==undefined)why+=" Watch for "+fmt(r.reply)+" in reply.";
 say(typeof best==="number"?"Move to "+fmt(best):"Place "+best,why,r.why+(r.depth?" · Depth "+r.depth:"")+(r.nodes?" · "+r.nodes.toLocaleString()+" evaluations":""),review);
+teacher(typeof best==="number"?"Move to "+fmt(best):"Place wall "+best,why);
 if(pending){pending=false;hint()}
 });
 }
