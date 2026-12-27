@@ -116,9 +116,9 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 .master b{display:block;font-size:11px;letter-spacing:1.4px;color:#e8c36a;font-weight:800}
 #mtitle{font-size:16px!important;letter-spacing:-.2px!important;color:#ffe3a0!important;margin:3px 0 2px}
 .master>div{flex:1;min-width:0}
-.nextBtn{position:relative;z-index:3;flex:none;width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4b8dff,#35d6a8);border:1px solid #ffffff55;box-shadow:0 4px 14px #3b8cff66,inset 0 1px 0 #ffffff66;transition:transform .2s,box-shadow .2s}
+.nextBtn{position:relative;z-index:3;flex:none;width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4b8dff,#35d6a8);border:1px solid #ffffff55;box-shadow:0 4px 14px #3b8cff66,inset 0 1px 0 #ffffff66;}
 .nextBtn svg{width:19px;height:19px}
-.nextBtn:active{transform:scale(.9);background:linear-gradient(145deg,#4b8dff,#35d6a8)}
+.nextBtn:active{filter:brightness(1.15)}
 .nextBtn.pulse{animation:pulse 1.1s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 4px 14px #3b8cff66,0 0 0 0 #35d6a8aa}35%,100%{box-shadow:0 4px 14px #3b8cff66,0 0 0 3px #35d6a800}}
 @media (prefers-reduced-motion:reduce){.nextBtn.pulse{animation:none}}
@@ -477,6 +477,7 @@ autoTimer=setTimeout(()=>{if(!auto)return;act(a);if(!over)autoTimer=setTimeout(t
 tick();
 }
 function nextTraining(){
+if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 if(tab===1){randomPuzzle();return}
 stopAuto();
 if(!over){act(code(line[step*2]));return}
