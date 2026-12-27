@@ -32,14 +32,34 @@ button:active{background:#33527e}
 button:disabled{opacity:.35;cursor:default}
 button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease}
 @media (hover:hover){
-button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.18);box-shadow:0 6px 16px #0008,0 0 0 1px #78b5ff44;border-color:#5f86c4}
-button:not(:disabled):active{transform:translateY(0) scale(.97)}
+button:not(:disabled):hover{transform:scale(1.04);filter:brightness(1.2);box-shadow:0 0 14px #78b5ff55,0 0 0 1px #78b5ff55}
+button:not(:disabled):active{transform:scale(.97)}
+#new:not(:disabled):hover{box-shadow:0 0 18px #4d87dfcc,0 0 0 1px #9cc2ff;filter:brightness(1.25)}
+.dd>button:not(:disabled):hover{transform:none;box-shadow:0 0 12px #78b5ff44,0 0 0 1px #78b5ff55}
+.ddlist button:hover{transform:none;box-shadow:none;filter:none}
 .tabs button:hover{transform:none;box-shadow:none;filter:brightness(1.4)}
 #mclose:hover{transform:rotate(90deg)}
 .nextBtn:not(:disabled):hover{box-shadow:0 6px 18px #3b8cffaa,inset 0 1px 0 #ffffff66}
 }
 @media (prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none!important}}
 select{font-size:11px;padding:6px 6px;max-width:100%}
+.dd{position:relative;flex:1;min-width:0}
+#training .dd{width:100%;margin-bottom:5px}
+#filterRow .dd,#lessonSelect .dd{margin-bottom:0}
+.dd.lvl{flex:1.5}
+.dd>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;font-size:11px;padding:7px 9px;white-space:nowrap;overflow:hidden}
+.dd>button span{overflow:hidden;text-overflow:ellipsis}
+.dd>button i{flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s;opacity:.8}
+.dd.open>button i{transform:rotate(-135deg) translateY(-2px)}
+.dd.open>button{border-color:#78b5ff}
+.dd.lvl>button{color:#ffda89;background:#32291a;border-color:#71572c}
+.ddlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:150;background:#162234;border:1px solid #3c5780;border-radius:11px;padding:4px;box-shadow:0 12px 30px #000c;max-height:260px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top;transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.dd.up .ddlist{top:auto;bottom:calc(100% + 4px);transform-origin:bottom;transform:translateY(6px) scale(.98)}
+.dd.open .ddlist{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease,visibility 0s}
+.ddlist button{display:block;width:100%;text-align:left;background:transparent;border:none;border-radius:8px;padding:8px 10px;font-size:12px;white-space:normal;transition:background-color .15s,color .15s,padding-left .15s}
+.ddlist button:hover{background:#2a4166;color:#fff;padding-left:14px}
+.ddlist button.sel{background:#244775;color:#fff}
+.ddlist button.sel::before{content:"✓ ";color:var(--green)}
 .actions{display:flex;align-items:center;gap:6px}
 #tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
 #tipBtn.on{background:#5a4513;border-color:#e8c36a;color:#fff3c4;box-shadow:0 0 14px #e8c36a88,inset 0 0 8px #ffdc8a55}
@@ -587,6 +607,7 @@ if(w&&w===preview&&proposed)act(w);else{peek(w);draw()}
 }
 };
 function draw(){
+syncSelects();
 let z=proposed||S,s='<defs>';
 for(let i=0;i<2;i++)s+='<radialGradient id="orb'+i+'" cx="30%" cy="20%" r="85%"><stop stop-color="'+(i?'#ffc9b6':'#ccedff')+'"/><stop offset=".55" stop-color="'+colors[i]+'"/><stop offset="1" stop-color="'+(i?'#c02e47':'#205ab7')+'"/></radialGradient>';
 s+='</defs><rect x="18" y="18" width="364" height="364" rx="13" fill="#0a1018" stroke="#33445b"/>';
@@ -638,6 +659,34 @@ $("label"+(k+1)).textContent=labels[k];
 });
 if(tab!==0)record();
 }
+function enhance(sel){
+let w=document.createElement("div");w.className="dd"+(sel.id==="level"?" lvl":"");
+sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.style.display="none";
+let b=document.createElement("button");b.type="button";b.setAttribute("aria-haspopup","listbox");b.innerHTML="<span></span><i></i>";
+let l=document.createElement("div");l.className="ddlist";l.setAttribute("role","listbox");
+w.append(b,l);
+let sync=()=>{b.firstChild.textContent=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:""};
+let close=()=>w.classList.remove("open");
+b.onclick=e=>{
+e.stopPropagation();
+if(w.classList.contains("open")){close();return}
+document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));
+l.innerHTML="";
+[...sel.options].forEach((o,i)=>{
+let it=document.createElement("button");it.type="button";it.setAttribute("role","option");it.textContent=o.textContent;
+if(i===sel.selectedIndex)it.className="sel";
+it.onclick=ev=>{ev.stopPropagation();close();if(sel.selectedIndex!==i){sel.selectedIndex=i;sync();sel.dispatchEvent(new Event("change"))}};
+l.appendChild(it);
+});
+let r=b.getBoundingClientRect();w.classList.toggle("up",innerHeight-r.bottom<Math.min(260,l.scrollHeight)+12&&r.top>innerHeight-r.bottom);
+w.classList.add("open");
+};
+sel._sync=sync;sync();
+}
+document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
+document.querySelectorAll("select").forEach(enhance);
+function syncSelects(){document.querySelectorAll("select").forEach(x=>x._sync&&x._sync())}
 $("budget").onchange=()=>{if(!busy&&!over)analyze()};
 if(navigator.standalone)document.documentElement.classList.add("ios-app");
 newGame();
