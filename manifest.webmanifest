@@ -1,6 +1,6 @@
 {
-  "name": "Barricade Pro",
-  "short_name": "Barricade",
+  "name": "Barricade Coach",
+  "short_name": "Barricade Coach",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

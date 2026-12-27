@@ -1,4 +1,4 @@
-# Barricade Training
+# Barricade Coach
 
 A Quoridor-style board game you play against an AI, with puzzles and lessons to get better at it.
 
