@@ -30,6 +30,15 @@ small{font-size:10px;color:var(--muted)}
 button,select,textarea{font:600 12px system-ui;background:#1b283b;color:#e5efff;border:1px solid #344661;border-radius:9px;padding:7px 8px;cursor:pointer;touch-action:manipulation}
 button:active{background:#33527e}
 button:disabled{opacity:.35;cursor:default}
+button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease}
+@media (hover:hover){
+button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.18);box-shadow:0 6px 16px #0008,0 0 0 1px #78b5ff44;border-color:#5f86c4}
+button:not(:disabled):active{transform:translateY(0) scale(.97)}
+.tabs button:hover{transform:none;box-shadow:none;filter:brightness(1.4)}
+#mclose:hover{transform:rotate(90deg)}
+.nextBtn:not(:disabled):hover{box-shadow:0 6px 18px #3b8cffaa,inset 0 1px 0 #ffffff66}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none!important}}
 select{font-size:11px;padding:6px 6px;max-width:100%}
 .actions{display:flex;align-items:center;gap:6px}
 #tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
