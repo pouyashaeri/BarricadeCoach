@@ -31,6 +31,7 @@ button:disabled{opacity:.35;cursor:default}
 select{font-size:11px;padding:6px 6px;max-width:100%}
 .actions{display:flex;align-items:center;gap:6px}
 #tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
+#tipBtn.on{background:#5a4513;border-color:#e8c36a;color:#fff3c4;box-shadow:0 0 14px #e8c36a88,inset 0 0 8px #ffdc8a55}
 #new{background:#285da9;border-color:#4d87df;color:white;padding:7px 10px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#101824;border:1px solid #29384d;padding:3px;border-radius:11px;gap:3px;margin:8px 0 7px}
 .tabs{position:relative;overflow:hidden}
@@ -223,7 +224,7 @@ $("best").textContent=title;$("reason").textContent=text;$("info").textContent=i
 }
 function analyze(){
 if(tab!==0||over||turn)return;
-best=null;say("Analyzing…","You can play while the coach evaluates your position.","",review);
+best=null;if(tipOn)teacher("Studying the position…","One moment while I look for your best move.");say("Analyzing…","You can play while the coach evaluates your position.","",review);
 search(0,r=>{
 best=r.a;if(best===null)return;
 let z=E.play(S,0,best),d=E.dist(z,0)-E.dist(S,0),g=E.dist(z,1)-E.dist(S,1);
@@ -231,7 +232,7 @@ let why=typeof best==="number"?(E.goal(best,0)?"Win immediately by reaching rank
 if(r.outcome!==undefined)why=["Red can force a win","Draw with best play","Blue can force a win"][r.outcome+1]+(r.plies?" in "+r.plies+" individual moves.":".");
 if(r.reply!==undefined)why+=" Watch for "+fmt(r.reply)+" in reply.";
 say(typeof best==="number"?"Move to "+fmt(best):"Place "+best,why,r.why+(r.depth?" · Depth "+r.depth:"")+(r.nodes?" · "+r.nodes.toLocaleString()+" evaluations":""),review);
-tipTitle=typeof best==="number"?"Move to "+fmt(best):"Place wall "+fmt(best);tipBody=why;if(wantTip){wantTip=false;teacher(tipTitle,tipBody)}
+tipTitle=typeof best==="number"?"Move to "+fmt(best):"Place wall "+fmt(best);tipBody=why;if(tipOn)teacher(tipTitle,tipBody)
 if(pending){pending=false;hint()}
 });
 }
@@ -462,19 +463,22 @@ if(!over){act(code(line[step*2]));return}
 if(!branch){$("branch").selectedIndex=1;lesson(true)}
 else{$("chapter").selectedIndex=(chapter+1)%4;lesson(false)}
 }
-let tipTitle="",tipBody="",wantTip=false;
+let tipTitle="",tipBody="",tipOn=false;
+function setTip(on){tipOn=on;$("tipBtn").classList.toggle("on",on)}
 function tip(){
 if(tab===0){
 if(over)return;
-if(best===null){wantTip=true;teacher("Studying the position…","One moment while I look for your best move.");return}
-teacher(tipTitle,tipBody);
+if(tipOn){setTip(false);$("master").classList.remove("show");return}
+setTip(true);
+if(best===null)teacher("Studying the position…","One moment while I look for your best move.");
+else teacher(tipTitle,tipBody);
 }else if(tab===1)teacher("A hint",puzzle[5]);
 else teacher("A hint",explanation());
 }
 function teacher(title,text){
 $("mtitle").textContent=title;$("mbody").textContent=text;$("master").classList.add("show");
 }
-$("mclose").onclick=()=>$("master").classList.remove("show");
+$("mclose").onclick=()=>{$("master").classList.remove("show");setTip(false)};
 function hint(){
 if(over||busy)return;
 let a;
