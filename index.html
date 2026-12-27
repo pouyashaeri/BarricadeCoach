@@ -131,7 +131,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:#101722;resize
 </div>
 <button id="confirm" hidden onclick="act(preview)">Confirm wall</button>
 <div class="help">Drag a wall onto the board · Green is legal · Red is forbidden</div>
-<div class="tools"><button id="undo" onclick="undo()">↶ Undo</button><button id="hint" onclick="hint()">✧ Best move</button><button id="pathButton" onclick="paths=!paths;draw()">⌁ Paths</button></div>
+<div class="tools"><button id="undo" onclick="undo()">↶ Undo</button><button id="hint" onclick="hint()">✧ Play best move</button><button id="pathButton" onclick="paths=!paths;draw()">⌁ Paths</button></div>
 <div class="row" id="lessonButtons" hidden><button onclick="lesson(true)">↻ Restart lesson</button><button id="auto" onclick="demonstrate()">▶ Demonstrate</button></div>
 <section class="panel" id="advice">
 <div class="row"><span class="kicker" id="coachLabel">TACTICAL COACH</span><small id="clock"></small></div>
@@ -273,7 +273,7 @@ $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
 $("redName").textContent=tab===0?"Red · AI":"Red · Opponent";
 $("coachLabel").textContent=tab===0?"TACTICAL COACH":tab===1?"PUZZLE COACH":"LESSON COACH";
-$("hint").textContent=tab===0?"✧ Best move":"✧ Hint";
+$("hint").textContent=tab===0?"✧ Play best move":"✧ Hint";
 $("undo").textContent=tab===1?"↻ Retry":"↶ Undo";
 }
 function act(a){
@@ -448,7 +448,7 @@ a=tab===1?solutions()[0]:code(line[step*2]);
 if(a===undefined)return;
 say("Suggested move · "+fmt(a),tab===1?puzzle[5]:explanation());
 }
-highlight=a;mode=typeof a==="string"?a[0]:"M";peek(mode==="M"?null:a);draw();
+act(a);
 }
 function school(){
 let rules=[
