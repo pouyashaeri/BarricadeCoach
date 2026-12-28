@@ -4,5 +4,12 @@
   "scripts": {
     "test": "node test/rules.test.js && node test/search.test.js",
     "arena": "node test/arena.js"
+  },
+  "description": "Barricade Coach: a Quoridor-style board game with an AI opponent, puzzles and lessons",
+  "license": "MIT",
+  "author": "Pouya Shaeri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pouyashaeri/BarricadeCoach.git"
   }
 }

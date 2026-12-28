@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Barricade Coach</title>
+<meta name="description" content="Barricade Coach is a free Quoridor-style board game you play against an AI, with puzzles and lessons to help you improve.">
+<meta property="og:title" content="Barricade Coach">
+<meta property="og:description" content="Play a Quoridor-style board game against an AI, solve puzzles and learn strategy.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
 <meta name="theme-color" content="#182e4e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -134,6 +139,11 @@ p,#reason,#feedback{font-size:12px;line-height:1.45;color:hsl(calc(215 + var(--h
 .metrics div:last-child{border:none}
 .metrics b{font-size:15px;display:block}
 details,.rule{background:hsl(calc(215 + var(--hs)) calc(34.4% * var(--ss)) 12.5%);border:1px solid hsl(calc(216 + var(--hs)) calc(30.1% * var(--ss)) 24.1%);border-radius:4px;padding:8px 11px;margin-top:6px;font-size:12px;line-height:1.45;color:hsl(calc(213 + var(--hs)) calc(40.8% * var(--ss)) 80.8%)}
+summary{list-style:none;display:flex;align-items:center;gap:8px;user-select:none;-webkit-user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .28s cubic-bezier(.3,.7,.2,1);opacity:.8;margin:0 3px 0 1px}
+details[open]>summary::before{transform:rotate(45deg)}
+details.closing>summary::before{transform:rotate(-45deg)}
 summary{color:hsl(calc(217 + var(--hs)) calc(77.3% * var(--ss)) 91.4%);font-weight:650;cursor:pointer}
 details button,.rule button{width:100%;margin-top:5px}
 #history{font:12px Inter,sans-serif;font-variant-numeric:tabular-nums;max-height:160px;overflow:auto;margin-top:6px}
@@ -804,6 +814,19 @@ document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forE
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
 document.querySelectorAll("select").forEach(enhance);
 document.addEventListener("pointerdown",e=>{let b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;b.classList.add("tapped");clearTimeout(b._tt);b._tt=setTimeout(()=>b.classList.remove("tapped"),450)});
+document.addEventListener("click",e=>{
+let sm=e.target.closest&&e.target.closest("summary"),d=sm&&sm.parentElement;
+if(!d||d.tagName!=="DETAILS")return;
+e.preventDefault();
+if(d._anim){d._anim.cancel();d._anim=null;d.style.height="";d.style.overflow="";d.classList.remove("closing")}
+let cs=getComputedStyle(d),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);
+let closedH=sm.offsetHeight+pad,opening=!d.open,from=d.offsetHeight,to;
+if(opening){d.open=true;to=d.offsetHeight}else{to=closedH;d.classList.add("closing")}
+let dur=document.documentElement.classList.contains("calm")||matchMedia("(prefers-reduced-motion:reduce)").matches?0:300;
+d.style.overflow="hidden";
+d._anim=d.animate({height:[from+"px",to+"px"]},{duration:dur,easing:"cubic-bezier(.3,.7,.2,1)"});
+d._anim.onfinish=()=>{d._anim=null;d.style.height="";d.style.overflow="";d.classList.remove("closing");if(!opening)d.open=false};
+});
 $("setLevel").onchange=()=>{cfg.level=$("setLevel").selectedIndex;$("level").selectedIndex=cfg.level;save();syncSelects()};
 $("setBudget").onchange=()=>{cfg.budget=+$("setBudget").value;$("budget").value=cfg.budget;save();syncSelects()};
 $("setAnim").onclick=()=>{cfg.anim=!cfg.anim;save();applyTheme();buildSettings()};

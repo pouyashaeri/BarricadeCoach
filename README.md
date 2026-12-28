@@ -35,3 +35,13 @@ npm test
 - `test/rules.test.js` checks the rules against a second, separate implementation.
 - `test/search.test.js` checks the AI always plays legal moves and handles a few must-win spots.
 - `node test/arena.js` plays two engine versions against each other.
+
+## Privacy
+
+The app runs entirely in your browser. It has no accounts, no analytics and makes no network requests. Your settings (theme, default difficulty, thinking time, animations) are kept in your browser's local storage on your own device and are never sent anywhere.
+
+## License and credits
+
+The code is released under the [MIT License](LICENSE). The Inter font is bundled under the SIL Open Font License 1.1, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Barricade Coach is an independent project. The rules it uses are those of a classic abstract strategy game, and game rules are not protected by copyright. It is not affiliated with, endorsed by, or sponsored by the publisher of any commercial edition of that game, and "Quoridor" is a trademark of its owner.
