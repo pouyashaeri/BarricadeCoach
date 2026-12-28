@@ -227,7 +227,7 @@ html.calm .pr{animation:none}
 @keyframes bnline{to{transform:scaleX(1)}}
 .bn-grid{position:absolute;left:-20%;right:-20%;bottom:-30px;height:120px;opacity:.28;pointer-events:none;background:linear-gradient(var(--bn) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,var(--bn) 1px,transparent 1px) 0 0/36px 100%;transform:perspective(200px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:bngrid 1.6s linear infinite}
 @keyframes bngrid{to{background-position:0 22px,0 0}}
-.bn-streak{position:absolute;height:2px;width:34%;left:-40%;background:linear-gradient(90deg,transparent,var(--bn),#fff);box-shadow:0 0 10px var(--bn);border-radius:2px;opacity:.9;animation:bnstreak 2.4s linear infinite}
+.bn-streak{position:absolute;height:1px;width:30%;left:-40%;background:linear-gradient(90deg,transparent,var(--bn));border-radius:1px;opacity:.28;filter:blur(1px);animation:bnstreak 2.6s linear infinite}
 @keyframes bnstreak{to{transform:translateX(420%)}}
 .bn-card>*:not(.bn-grid):not(.bn-streak){position:relative;z-index:1}
 #bnKicker{display:block;font-size:12px;font-weight:800;letter-spacing:.5em;color:var(--bn);text-shadow:0 0 10px var(--bn);margin-bottom:6px;padding-left:.5em}
@@ -349,7 +349,7 @@ html.calm .bn-card::before,html.calm .bn-card::after{transform:scaleX(1)!importa
 <div class="foot">Play mode keeps your current match while you visit Academy. Unbeatable is the highest difficulty, with time-limited search. Guided victories demonstrate particular opponent responses. Copy your game record before closing the preview.</div>
 </main>
 <div id="ghost" hidden></div>
-<div id="banner" aria-live="polite" role="dialog" aria-label="Game result"><div class="bn-card"><span class="bn-grid"></span><i class="bn-streak" style="top:18%;animation-delay:0s"></i><i class="bn-streak" style="top:34%;animation-delay:.9s;animation-duration:1.9s"></i><i class="bn-streak" style="top:66%;animation-delay:.4s;animation-duration:2.9s"></i><i class="bn-streak" style="top:82%;animation-delay:1.5s"></i>
+<div id="banner" aria-live="polite" role="dialog" aria-label="Game result"><div class="bn-card"><span class="bn-grid"></span><i class="bn-streak" style="top:8%;animation-delay:0s"></i><i class="bn-streak" style="top:15%;animation-delay:.9s;animation-duration:2.1s"></i><i class="bn-streak" style="top:85%;animation-delay:.4s;animation-duration:3s"></i><i class="bn-streak" style="top:92%;animation-delay:1.5s"></i>
 <span id="bnKicker">VICTORY</span><h2 id="bnTitle">BLUE WINS</h2><p id="bnSub"></p>
 <div class="bn-actions"><button class="primary" onclick="hideBanner();newGame()">New game</button><button onclick="hideBanner()">View board</button></div>
 <a class="bn-star" href="https://github.com/pouyashaeri/BarricadeCoach" target="_blank" rel="noopener">Enjoyed the game? <b>★ Star it on GitHub</b></a></div></div>
