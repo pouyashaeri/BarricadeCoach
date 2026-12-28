@@ -220,7 +220,7 @@ html.calm .pr{animation:none}
 /* win banner */
 #banner{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#02060ecc,#01030bf2);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 #banner.show{opacity:1;visibility:visible;transition:opacity .35s ease}
-.bn-card{position:relative;width:100%;padding:38px 16px 34px;text-align:center;overflow:hidden;background:linear-gradient(90deg,#050b1600,#07101fe6 18%,#07101fe6 82%,#050b1600)}
+.bn-card{position:relative;width:100%;min-height:290px;box-sizing:border-box;padding:38px 16px 34px;contain:layout paint;text-align:center;overflow:hidden;background:linear-gradient(90deg,#050b1600,#07101fe6 18%,#07101fe6 82%,#050b1600)}
 .bn-card::before,.bn-card::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--bn) 20%,#fff 50%,var(--bn) 80%,transparent);box-shadow:0 0 14px var(--bn),0 0 30px var(--bn);transform:scaleX(0)}
 .bn-card::before{top:0}.bn-card::after{bottom:0}
 #banner.show .bn-card::before,#banner.show .bn-card::after{animation:bnline .7s .1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -231,9 +231,9 @@ html.calm .pr{animation:none}
 @keyframes bnstreak{to{transform:translateX(420%)}}
 .bn-card>*:not(.bn-grid):not(.bn-streak){position:relative;z-index:1}
 #bnKicker{display:block;font-size:12px;font-weight:800;letter-spacing:.5em;color:var(--bn);text-shadow:0 0 10px var(--bn);margin-bottom:6px;padding-left:.5em}
-#bnTitle{margin:0;font-size:clamp(36px,12.5vw,86px);line-height:1.05;font-weight:900;letter-spacing:.14em;padding-left:.14em;color:#fff;text-transform:uppercase;text-shadow:0 0 5px #fff,0 0 14px var(--bn),0 0 34px var(--bn),0 0 70px var(--bn)}
+#bnTitle{margin:0;font-size:clamp(30px,11vw,80px);line-height:1.1;white-space:nowrap;will-change:transform,opacity;font-weight:900;letter-spacing:.14em;padding-left:.14em;color:#fff;text-transform:uppercase;text-shadow:0 0 5px #fff,0 0 14px var(--bn),0 0 34px var(--bn),0 0 70px var(--bn)}
 #banner.show #bnTitle{animation:bnin .7s .15s cubic-bezier(.2,.8,.2,1) both,bnflick 1.1s .85s steps(1) 1}
-@keyframes bnin{from{opacity:0;transform:scale(1.35);filter:blur(10px);letter-spacing:.5em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.14em}}
+@keyframes bnin{from{opacity:0;transform:scale(1.12);filter:blur(9px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @keyframes bnflick{0%,18%,24%,62%,68%,100%{opacity:1}20%,66%{opacity:.35}22%,64%{opacity:.7}}
 #bnSub{margin:12px auto 20px;max-width:30em;font-size:13.5px;line-height:1.5;color:#c4d6ee}
 .bn-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
