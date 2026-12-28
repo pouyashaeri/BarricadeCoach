@@ -30,14 +30,14 @@ main{max-width:550px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) ca
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;flex:none;display:grid;place-items:center;color:hsl(calc(var(--nh,190) + var(--hs)) calc(100% * var(--ss)) 58%)}
 .logo svg{width:36px;height:36px;overflow:visible;filter:drop-shadow(0 0 2px currentColor)}
-.logo{cursor:pointer}
+.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 .logo .lo{transform-box:view-box}
 .brand.go .lo{animation:thru 1.6s linear}
 .brand.go .lw{animation:wstop 1.6s linear}
 @keyframes thru{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,0,.4,1)}24%{transform:translateY(2.6px);animation-timing-function:ease-in-out}30%{transform:translateY(2.6px);animation-timing-function:cubic-bezier(.7,0,1,.7)}42%{transform:translateY(-3.6px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}49%{transform:translateY(.9px);animation-timing-function:ease-in-out}57%{transform:translateY(-.5px);animation-timing-function:ease-in-out}65%,100%{transform:translateY(0)}}
 @keyframes wstop{0%,40%{fill:#7dff8a;filter:none}43%{fill:#fff;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #7dff8a) drop-shadow(0 0 12px #7dff8a)}70%{fill:#e6ffec;filter:drop-shadow(0 0 2px #b6ffc4) drop-shadow(0 0 7px #7dff8a)}100%{fill:#7dff8a;filter:none}}
 @media (prefers-reduced-motion:reduce){.logo .lo,.logo .lw{animation:none!important}}
-html.calm .logo .lo,.logo .lw{animation:none!important}
+html.calm .logo .lo,html.calm .logo .lw{animation:none!important}
 h1{font-size:17px;letter-spacing:-.6px;margin:0;position:relative;top:0}
 .brand small{display:block;position:relative;top:-2px}
 h1 span{color:var(--blue)}
@@ -1072,7 +1072,7 @@ function syncSelects(){document.querySelectorAll("select").forEach(x=>x._sync&&x
 $("budget").onchange=()=>{if(!busy&&!over)analyze()};
 if(navigator.standalone)document.documentElement.classList.add("ios-app");
 document.querySelector(".logo").innerHTML='<svg viewBox="-12.4 -12.4 24.8 24.8" aria-hidden="true"><g class="lo"><g transform="translate(0 3) scale(.72)">'+orb("currentColor",1)+"</g></g><rect class=\'lw\' x=\'-9\' y=\'-11.5\' width=\'18\' height=\'3\' rx=\'1.5\' fill=\'#7dff8a\'/></svg>";
-const lg=document.querySelector(".logo"),br=lg.parentNode;let goT;function go(){br.classList.remove("go");void br.offsetWidth;br.classList.add("go");clearTimeout(goT);goT=setTimeout(()=>br.classList.remove("go"),5000)}lg.addEventListener("pointerenter",go);lg.addEventListener("pointerdown",go);
+const lg=document.querySelector(".logo"),br=lg.parentNode;let goT;function go(){br.classList.remove("go");void br.offsetWidth;br.classList.add("go");clearTimeout(goT);goT=setTimeout(()=>br.classList.remove("go"),5000)}lg.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")go()});lg.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||!br.classList.contains("go"))go()});
 document.querySelector("#blue .avatar").innerHTML='<svg viewBox="-14 -14 28 28" aria-hidden="true">'+orb("currentColor")+"</svg>";
 document.querySelector("#red .avatar").innerHTML='<svg viewBox="-14 -14 28 28" aria-hidden="true">'+orb("currentColor")+"</svg>";
 newGame();
