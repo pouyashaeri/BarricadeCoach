@@ -257,7 +257,7 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <select id="budget"><option value="500">Fast</option><option value="3000" selected>3 sec</option><option value="6000">6 sec</option><option value="15000">15 sec</option></select>
 </div>
 <div id="training" hidden>
-<div class="row" id="filterRow"><select id="filter" onchange="randomPuzzle()"><option value="0">All puzzles · Random</option><option value="1">Level 1 · Moves and jumps</option><option value="2">Level 2 · Wall efficiency</option><option value="3">Level 3 · Defensive tactics</option><option value="4">Level 4 · Your previous games</option></select><button class="nextBtn" id="nextTop" onclick="nextTraining()" aria-label="Next puzzle" title="Next puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button></div>
+<div class="row" id="filterRow"><select id="filter" onchange="randomPuzzle()"><option value="0">All puzzles · Random</option><option value="1">Level 1 · Moves and jumps</option><option value="2">Level 2 · Wall efficiency</option><option value="3">Level 3 · Defensive tactics</option><option value="4">Level 4 · Your previous games</option><option value="5">Level 5 · Master tactics</option><option value="6">Level 6 · Endgames</option><option value="7">Level 7 · Forced wins</option></select><button class="nextBtn" id="nextTop" onclick="nextTraining()" aria-label="Next puzzle" title="Next puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button></div>
 <div id="lessonSelect" hidden>
 <select id="chapter" onchange="lesson(false)"><option>01 · Central jump timing</option><option>02 · Escape an opening wall</option><option>03 · Break the final blockade</option><option>04 · Build the winning maze</option></select>
 <select id="branch" onchange="lesson(true)"></select><button class="nextBtn" onclick="nextTraining()" aria-label="Next step" title="Play this step, then continue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
@@ -297,6 +297,7 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 </main>
 <div id="ghost" hidden></div>
 <script src="engine.js"></script>
+<script src="puzzles-data.js"></script>
 <script>
 const IC=(n,c='')=>'<svg class="ic '+c+'"><use href="#i-'+n+'"/></svg>',AR=IC('arrow','r'),E=engine(),$=a=>document.getElementById(a),B=$("board"),L="ABCDEFGHI",X=p=>40+40*E.x(p),Y=p=>360-40*E.y(p);
 const fmt=a=>typeof a==="number"?E.name(a):a,code=a=>a.length===2?E.id(a):a,colors=["#69acff","#ff7581"],rand=a=>a[Math.floor(Math.random()*a.length)];
@@ -488,6 +489,20 @@ const puzzles=[
 [4,"Your green-wall defense",()=>fromLine(actual),"Make Red's future VG5 illegal by protecting your last route. Keep your current distance.",(s,a,z)=>typeof a==="string"&&E.dist(z,0)===E.dist(s,0)&&E.play(z,1,"VG5")==="No route for Blue","Look at the alternative escape below your pawn.","VG2 and VH2 both work. Closing the upper route would now completely trap you."],
 [4,"Escape your old maze",()=>initial(29),"Find the pawn move that reduces your remaining walking distance.",(s,a,z)=>typeof a==="number"&&E.dist(z,0)===E.dist(s,0)-1,"Your best direction initially points downward.","F6 begins the seven-step route. A geographic retreat can be real progress."]
 ];
+// ---- generated puzzles (tools/build_puzzles.js): engine-found tactics and exactly solved endgames ----
+const stp=n=>n+(n===1?" step":" steps");
+const PT={
+j:{t:"Make the jump count",q:"A jump is possible. Find the move that keeps you ahead in the race.",h:"Compare the jump with a normal step.",e:(m,f)=>"After "+m+" you need "+stp(f[0])+" and Red needs "+stp(f[1])+"."},
+w:{t:"Efficient wall",q:"Place the wall that costs Red the most without slowing you down.",h:"Follow Red's shortest route and look for the place where a wall forces the longest detour.",e:(m,f)=>m+" adds "+stp(f[2])+" to Red's route and costs you nothing. You need "+stp(f[0])+", Red needs "+stp(f[1])+"."},
+d:{t:"Only defence",q:"Red is close to winning. Only one idea holds the position.",h:"Count Red's steps to the goal and yours, then decide whether to race or block.",e:(m,f)=>"Every other move loses. After "+m+" you need "+stp(f[0])+" and Red needs "+stp(f[1])+"."},
+t:{t:"Master tactic",q:"One move is clearly stronger than the rest. Find it.",h:(m)=>typeof m==="string"?"The best idea here is a wall.":"The best idea here is a pawn move.",e:(m,f)=>"After "+m+" you need "+stp(f[0])+" and Red needs "+stp(f[1])+". The best alternative is about "+stp(f[3])+" worse."},
+m:{t:f=>"Forced win in "+f[3],q:"There is a forced win. Find the move that starts it.",h:(m)=>typeof m==="string"?"Start with a wall.":"Start with a pawn move.",e:(m,f)=>m+" wins by force within "+f[3]+" of your turns."},
+e:{t:"Endgame: no walls left",q:"Nobody has walls left. Find the move that wins the race by force.",h:(m,f)=>f[3]>=1000?"The shortest path is not the winning path here.":"Count the exact distances, remembering jumps.",e:(m,f)=>"Proven by exhaustive search: "+m+" wins in "+(f[3]%1000)+" half-moves."}
+};
+for(let r of PUZZLE_DATA){
+let th=PT[r[1]],sol=new Set(r[7].split(" ")),first=r[7].split(" ")[0],f=r.slice(8);
+puzzles.push([r[0],typeof th.t==="function"?th.t(f):th.t,()=>custom(E.name(r[2]),E.name(r[3]),r[6],[r[4],r[5]]),th.q,(s,a,z)=>sol.has(fmt(a)),typeof th.h==="function"?th.h(/^[A-I][1-9]$/.test(first)?1:"w",f):th.h,th.e(first,f)]);
+}
 function randomPuzzle(force){
 stopAuto();let f=+$("filter").value,pool=puzzles.map((p,i)=>i).filter(i=>!f||puzzles[i][0]===f);
 if(pool.length>1)pool=pool.filter(i=>i!==previous);

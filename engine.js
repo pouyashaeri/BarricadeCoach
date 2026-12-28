@@ -309,7 +309,7 @@ pos[0]=s.p[0];pos[1]=s.p[1];nw[0]=s.n[0];nw[1]=s.n[1];
 }
 const decode=m=>m<100?m:((m-100)>>6?"V":"H")+L[(m-100)&7]+(((m-100)>>3&7)+1);
 
-function think(s,i,ms,maxDepth,rootMoves){
+function think(s,i,ms,maxDepth,full){
 loadState(s);
 tk.fill(0);tf.fill(-1);
 nodes=0;endTime=performance.now()+ms;
@@ -360,7 +360,8 @@ r.v=r.s;
 }
 L0.sort((p,q)=>q.s-p.s);
 let result={m:L0[0].m,depth:1,score:L0[0].s};
-if(maxDepth<=1||L0.length===1)return {...result,nodes,list:L0};
+let done=1;
+if(maxDepth<=1||L0.length===1)return {...result,nodes,list:L0,done};
 try{
 for(let d=2;d<=maxDepth;d++){
 let alpha=-INF,bestIdx=-1,bestV=-INF;
@@ -378,7 +379,8 @@ lastWall[1]=1;
 }
 let v;
 try{
-if(k===0)v=-node(j,d-1,-INF,-alpha,1,nh1,nh2);
+if(full)v=-node(j,d-1,-INF,INF,1,nh1,nh2);
+else if(k===0)v=-node(j,d-1,-INF,-alpha,1,nh1,nh2);
 else{
 v=-node(j,d-1,-alpha-1,-alpha,1,nh1,nh2);
 if(v>alpha)v=-node(j,d-1,-INF,-alpha,1,nh1,nh2);
@@ -393,6 +395,7 @@ if(v>alpha){alpha=v;bestV=v;bestIdx=k;result={m,depth:d,score:v}}
 const top=L0[bestIdx];
 L0.sort((p,q)=>q.v-p.v);
 if(L0[0]!==top){L0.splice(L0.indexOf(top),1);L0.unshift(top)}
+done=d;
 if(Math.abs(result.score)>WIN-200)break;
 if(performance.now()-(endTime-ms)>ms*0.5)break;
 }
@@ -400,7 +403,7 @@ if(performance.now()-(endTime-ms)>ms*0.5)break;
 // restore any state disturbed by the timeout
 loadState(s);
 }
-return {...result,nodes,list:L0};
+return {...result,nodes,list:L0,done};
 }
 
 function choose(s,i,ms=3000,level=3){

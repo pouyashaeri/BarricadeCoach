@@ -2,7 +2,7 @@
   "name": "barricade-training",
   "private": true,
   "scripts": {
-    "test": "node test/rules.test.js && node test/search.test.js",
+    "test": "node test/rules.test.js && node test/search.test.js && node test/puzzles.test.js && node test/symmetry.test.js",
     "arena": "node test/arena.js"
   },
   "description": "Barricade Coach: a Quoridor-style board game with an AI opponent, puzzles and lessons",
