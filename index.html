@@ -14,6 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Barricade Coach">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,8 +29,8 @@ body{margin:0;background:radial-gradient(ellipse at top,hsl(calc(214 + var(--hs)
 main{max-width:550px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
 .row,header,.player{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:32px;height:32px;border-radius:3px;overflow:hidden;flex:none}
-.logo img{display:block;width:100%;height:100%}
+.logo{width:32px;height:32px;border-radius:5px;flex:none;display:grid;place-items:center;color:hsl(calc(var(--nh,190) + var(--hs)) calc(100% * var(--ss)) 58%);background:#03070d;border:1px solid color-mix(in srgb,currentColor 65%,transparent);box-shadow:0 0 12px color-mix(in srgb,currentColor 38%,transparent),inset 0 0 8px color-mix(in srgb,currentColor 14%,transparent)}
+.logo svg{width:27px;height:25px;overflow:visible;filter:drop-shadow(0 0 3px currentColor)}
 h1{font-size:17px;letter-spacing:-.6px;margin:0;position:relative;top:0}
 .brand small{display:block;position:relative;top:-2px}
 h1 span{color:var(--blue)}
@@ -101,23 +102,17 @@ h1{white-space:nowrap}
 #level{color:#ffda89;background:#32291a;border-color:#71572c}
 label{display:flex;align-items:center;gap:5px;font-size:11px;color:hsl(calc(214 + var(--hs)) calc(40.2% * var(--ss)) 82.9%)}
 input{accent-color:hsl(calc(217 + var(--hs)) calc(100.0% * var(--ss)) 69.8%);width:14px;height:14px;margin:0}
-.player{justify-content:flex-start;padding:5px 10px;background:hsl(calc(217 + var(--hs)) calc(31.3% * var(--ss)) 13.1%);border:1px solid hsl(calc(217 + var(--hs)) calc(27.0% * var(--ss)) 24.7%);border-radius:4px}
-#blue.active{background:linear-gradient(110deg,#1d3658,#17263c);border-color:#466fa7}
-#red.active{background:linear-gradient(110deg,#3b2530,#231c27);border-color:#904956}
-.second #blue.active{background:linear-gradient(110deg,#3b2530,#231c27);border-color:#904956}
-.second #red.active{background:linear-gradient(110deg,#1d3658,#17263c);border-color:#466fa7}
-.second #blue .avatar{background:linear-gradient(145deg,#ffafa7,#d4334c)}
-.second #red .avatar{background:linear-gradient(145deg,#acdaff,#2465cf)}
-.avatar{height:26px;width:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
-.red{background:linear-gradient(145deg,#ffafa7,#d4334c)}
-.blue{background:linear-gradient(145deg,#acdaff,#2465cf)}
-.player b{font-size:13px}
-.pos{font:10px Inter,sans-serif;font-variant-numeric:tabular-nums;color:hsl(calc(215 + var(--hs)) calc(44.0% * var(--ss)) 80.4%);padding:2px 4px;background:#ffffff0d;border-radius:3px}
+.player{--c:var(--pc,#27e6ff);justify-content:flex-start;padding:5px 10px;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 7%,#050a14),#050a14);border:1px solid color-mix(in srgb,var(--c) 30%,#14202f);border-radius:4px;box-shadow:inset 0 0 12px color-mix(in srgb,var(--c) 5%,transparent);transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
+.player.active{background:linear-gradient(110deg,color-mix(in srgb,var(--c) 17%,#050a14),#050a14 88%);border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 42%,transparent),inset 0 0 18px color-mix(in srgb,var(--c) 10%,transparent)}
+.avatar{height:28px;width:28px;display:grid;place-items:center;color:var(--c)}
+.avatar svg{width:28px;height:26px;overflow:visible;filter:drop-shadow(0 0 4px currentColor)}
+.player b{font-size:13px;text-shadow:0 0 6px color-mix(in srgb,var(--c) 45%,transparent)}
+.pos{font:10px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--c);padding:2px 5px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:3px}
 .stock{display:flex;align-items:center;gap:3px;margin-top:3px}
 .stock i{width:5px;height:9px;display:block;border-radius:2px}
 .distance{margin-left:auto;text-align:right}
-.distance strong{font-size:17px;line-height:1.1;display:block}
-#board{display:block;width:100%;max-height:50vh;margin:4px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.distance strong{font-size:17px;line-height:1.1;display:block;color:var(--c);text-shadow:0 0 9px color-mix(in srgb,var(--c) 70%,transparent)}
+#board{filter:drop-shadow(0 0 14px hsl(calc(var(--nh,190) + var(--hs)) calc(100% * var(--ss)) 55% / .2));display:block;width:100%;max-height:50vh;margin:4px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #status{text-align:center;padding:4px 0;min-height:22px;font-size:12px;font-weight:650;color:var(--blue)}
 .controls,.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .controls button{height:40px;display:flex;align-items:center;flex-direction:row;justify-content:center;gap:7px;font-size:11px;padding:3px;user-select:none;-webkit-user-select:none}
@@ -176,9 +171,10 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 .master>div{flex:1;min-width:0}
 .nextBtn{position:relative;z-index:3;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;box-shadow:none}
 .nextBtn:not(:disabled):hover,.nextBtn.tapped:not(:disabled),.nextBtn:not(:disabled):active{box-shadow:none;background:none}
-.nextBtn svg{width:19px;height:19px;position:relative;z-index:1}
+.nextBtn svg{width:16px;height:16px;position:relative;z-index:1}
 .nextBtn svg.blob{position:absolute;z-index:0;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;overflow:visible;pointer-events:none;fill:url(#nbGrad);stroke:#ffffff55;stroke-width:1;filter:drop-shadow(0 4px 7px hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 61.6% / .42));transition:filter .3s ease}
-.nextBtn:not(:disabled):hover svg.blob{filter:drop-shadow(0 6px 11px hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 61.6% / .7))}
+.nextBtn:not(:disabled):hover svg.blob,.nextBtn.tapped:not(:disabled) svg.blob{filter:drop-shadow(0 6px 11px hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 61.6% / .7))}
+#mclose.tapped:not(:disabled){transform:rotate(90deg)}
 .nextBtn.ok svg.blob{animation:glow 1.3s ease-out infinite}
 @keyframes glow{0%{filter:drop-shadow(0 0 2px #35d6a8cc)}60%,100%{filter:drop-shadow(0 0 9px #35d6a800)}}
 @media (prefers-reduced-motion:reduce){.nextBtn.ok svg.blob{animation:none}}
@@ -203,6 +199,49 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 .theme.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px;color:#c8d8ef}
 .setrow .dd{flex:none;width:150px;margin:0}
+table.rec{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0}
+table.rec th{text-align:left;font-weight:700;color:#8da4c2;padding:4px 6px;border-bottom:1px solid #33445b}
+table.rec td{padding:4px 6px;border-bottom:1px solid #1e2b3d;color:#d3e0f2}
+.credit{margin:14px 0 4px;padding:14px 14px 12px;text-align:center;border:1px solid hsl(calc(190 + var(--hs)) calc(60% * var(--ss)) 35% / .55);border-radius:4px;background:linear-gradient(160deg,hsl(calc(215 + var(--hs)) calc(45% * var(--ss)) 11%),hsl(calc(220 + var(--hs)) calc(40% * var(--ss)) 7%));box-shadow:0 0 18px hsl(calc(190 + var(--hs)) calc(100% * var(--ss)) 55% / .08),inset 0 0 0 1px #ffffff08}
+.credit b{color:#fff}.credit .who{font-size:12.5px;color:#c4d6ee}
+.credit a{color:hsl(calc(190 + var(--hs)) calc(100% * var(--ss)) 70%);text-decoration:none;font-weight:700}
+.credit a:hover{text-decoration:underline}
+.credit .star{display:inline-flex;align-items:center;gap:7px;margin:10px 0 6px;padding:9px 16px;border:1px solid #e8c36a;border-radius:4px;color:#ffe7a8;background:#e8c36a14;font-weight:800;font-size:13px;transition:box-shadow .3s ease,background .3s ease,transform .25s ease}
+.credit .star:hover,.credit .star.tapped{text-decoration:none;background:#e8c36a26;box-shadow:0 0 16px #e8c36a66;transform:translateY(-1px)}
+.credit .star svg{width:16px;height:16px;fill:#ffd36c;filter:drop-shadow(0 0 4px #ffd36c)}
+.credit small{display:block;font-size:11px;line-height:1.45;color:#8da4c2}
+.bn-star{display:inline-block;margin-top:14px;font-size:12px;color:#c4d6ee;text-decoration:none}
+.bn-star b{color:#ffe7a8}
+.bn-star:hover{text-decoration:underline}
+.pr{transform-box:fill-box;transform-origin:center;animation:pr 1.5s ease-out infinite}
+@keyframes pr{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.55);opacity:0}}
+html.calm .pr{animation:none}
+@media (prefers-reduced-motion:reduce){.pr{animation:none}}
+/* win banner */
+#banner{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#02060ecc,#01030bf2);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#banner.show{opacity:1;visibility:visible;transition:opacity .35s ease}
+.bn-card{position:relative;width:100%;padding:38px 16px 34px;text-align:center;overflow:hidden;background:linear-gradient(90deg,#050b1600,#07101fe6 18%,#07101fe6 82%,#050b1600)}
+.bn-card::before,.bn-card::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--bn) 20%,#fff 50%,var(--bn) 80%,transparent);box-shadow:0 0 14px var(--bn),0 0 30px var(--bn);transform:scaleX(0)}
+.bn-card::before{top:0}.bn-card::after{bottom:0}
+#banner.show .bn-card::before,#banner.show .bn-card::after{animation:bnline .7s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes bnline{to{transform:scaleX(1)}}
+.bn-grid{position:absolute;left:-20%;right:-20%;bottom:-30px;height:120px;opacity:.28;pointer-events:none;background:linear-gradient(var(--bn) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,var(--bn) 1px,transparent 1px) 0 0/36px 100%;transform:perspective(200px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:bngrid 1.6s linear infinite}
+@keyframes bngrid{to{background-position:0 22px,0 0}}
+.bn-streak{position:absolute;height:2px;width:34%;left:-40%;background:linear-gradient(90deg,transparent,var(--bn),#fff);box-shadow:0 0 10px var(--bn);border-radius:2px;opacity:.9;animation:bnstreak 2.4s linear infinite}
+@keyframes bnstreak{to{transform:translateX(420%)}}
+.bn-card>*:not(.bn-grid):not(.bn-streak){position:relative;z-index:1}
+#bnKicker{display:block;font-size:12px;font-weight:800;letter-spacing:.5em;color:var(--bn);text-shadow:0 0 10px var(--bn);margin-bottom:6px;padding-left:.5em}
+#bnTitle{margin:0;font-size:clamp(36px,12.5vw,86px);line-height:1.05;font-weight:900;letter-spacing:.14em;padding-left:.14em;color:#fff;text-transform:uppercase;text-shadow:0 0 5px #fff,0 0 14px var(--bn),0 0 34px var(--bn),0 0 70px var(--bn)}
+#banner.show #bnTitle{animation:bnin .7s .15s cubic-bezier(.2,.8,.2,1) both,bnflick 1.1s .85s steps(1) 1}
+@keyframes bnin{from{opacity:0;transform:scale(1.35);filter:blur(10px);letter-spacing:.5em}to{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.14em}}
+@keyframes bnflick{0%,18%,24%,62%,68%,100%{opacity:1}20%,66%{opacity:.35}22%,64%{opacity:.7}}
+#bnSub{margin:12px auto 20px;max-width:30em;font-size:13.5px;line-height:1.5;color:#c4d6ee}
+.bn-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bn-actions button{min-width:132px;padding:10px 16px;font-weight:800;color:#fff;background:#ffffff0f;border:1px solid var(--bn);box-shadow:0 0 12px color-mix(in srgb,var(--bn) 35%,transparent)}
+.bn-actions .primary{background:var(--bn);color:#03131a;border-color:var(--bn)}
+html.calm #banner *,html.calm #banner *::before,html.calm #banner *::after{animation:none!important}
+html.calm .bn-card::before,html.calm .bn-card::after{transform:scaleX(1)!important}
+@media (prefers-reduced-motion:reduce){#banner *,#banner *::before,#banner *::after{animation:none!important}.bn-card::before,.bn-card::after{transform:scaleX(1)!important}}
 .setnote{font-size:10.5px;line-height:1.4;color:#8da4c2;margin:-2px 0 4px}
 .switch{flex:none;width:44px;height:24px;padding:0;border-radius:12px;position:relative}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfd8e6;transition:transform .25s,background-color .25s}
@@ -230,6 +269,8 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <div class="setnote">Red moves second and starts with the opponent’s first move. Your pawn stays at the bottom of the board. Applies from the next new game.</div>
 <div class="sethead">LOOK &amp; FEEL</div>
 <div class="setrow"><span>Animations</span><button class="switch" id="setAnim" role="switch" aria-label="Animations"></button></div>
+<div class="sethead">ABOUT</div>
+<div class="setnote" style="margin:0">Built by Pouya (<a href="https://github.com/pouyashaeri" target="_blank" rel="noopener" style="color:#9fe8ff">@pouyashaeri</a>). Free and open source: <a href="https://github.com/pouyashaeri/BarricadeCoach" target="_blank" rel="noopener" style="color:#ffe7a8">★ star the repo</a> if you like it.</div>
 </div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="nbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(calc(218 + var(--hs)) calc(100% * var(--ss)) 64.7%)"/><stop offset="1" stop-color="#35d6a8"/></linearGradient>
@@ -250,7 +291,7 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <main>
 <div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" style="fill:hsl(calc(218 + var(--hs)) calc(34% * var(--ss)) 25%)"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
 <header>
-<div class="brand"><div class="logo"><img src="icons/icon-192.png" alt="Barricade Coach" width="32" height="32"></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
+<div class="brand"><div class="logo" role="img" aria-label="Barricade Coach"></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
 <div class="actions"><button id="infoBtn" onclick="showInfo()" aria-label="About this puzzle" title="About this puzzle" hidden>i</button><button id="gearBtn" onclick="openSettings()" aria-label="Settings" title="Settings"><svg class="ic only"><use href="#i-gear"/></svg></button><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip"><svg class="ic only"><use href="#i-bulb"/></svg></button><button id="new" onclick="newGame()"><svg class="ic"><use href="#i-plus"/></svg>New Game</button></div>
 </header>
 <div class="tabs">
@@ -276,9 +317,9 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <h2 id="title"></h2><p id="question"></p><div id="meter"><div id="fill"></div></div>
 </section>
 </div>
-<div class="player" id="red"><div class="avatar red">↓</div><div><b id="redName">Red · AI</b> <span id="rp" class="pos"></span><div class="stock" id="rs"></div></div><div class="distance"><strong id="rd"></strong><small>steps to goal</small></div></div>
+<div class="player" id="red"><div class="avatar red"></div><div><b id="redName">Opponent · Red</b> <span id="rp" class="pos"></span><div class="stock" id="rs"></div></div><div class="distance"><strong id="rd"></strong><small>steps to goal</small></div></div>
 <svg id="board" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
-<div class="player active" id="blue"><div class="avatar blue">↑</div><div><b id="youName">Pouya · You</b> <span class="pos" id="bp"></span><div class="stock" id="bs"></div></div><div class="distance"><strong id="bd"></strong><small>steps to goal</small></div></div>
+<div class="player active" id="blue"><div class="avatar blue"></div><div><b id="youName">You · Blue</b> <span class="pos" id="bp"></span><div class="stock" id="bs"></div></div><div class="distance"><strong id="bd"></strong><small>steps to goal</small></div></div>
 <div id="status" aria-live="polite"></div>
 <div class="controls">
 <button id="M" class="active" onclick="clearMode()"><b><i class="g dot"></i></b>Move</button>
@@ -302,21 +343,28 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <details><summary>How to play</summary><p>Blue wins on rank 9. Red wins on rank 1. Move one square, jump over an adjacent opponent or place a wall each turn.</p><p>Drag your wall onto the board or tap the orientation and then an intersection. Confirm a green preview. Crossings, overlaps and complete blockades are forbidden.</p><p>HD7 covers D and E between ranks 7 and 8. VG5 separates G and H across ranks 5 and 6.</p><p>Routes show shortest walking distances ignoring pawn occupancy. Actual turn counts can differ because of jumps.</p></details>
 </div>
 <div id="school" hidden></div>
+<div class="credit"><div class="who">Designed and built by <b>Pouya</b> · <a href="https://github.com/pouyashaeri" target="_blank" rel="noopener">github.com/pouyashaeri</a></div>
+<a class="star" href="https://github.com/pouyashaeri/BarricadeCoach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Star Barricade Coach on GitHub</a>
+<small>Free and open source. If it helped your game, a star helps other players find it.</small></div>
 <div class="foot">Play mode keeps your current match while you visit Academy. Unbeatable is the highest difficulty, with time-limited search. Guided victories demonstrate particular opponent responses. Copy your game record before closing the preview.</div>
 </main>
 <div id="ghost" hidden></div>
+<div id="banner" aria-live="polite" role="dialog" aria-label="Game result"><div class="bn-card"><span class="bn-grid"></span><i class="bn-streak" style="top:18%;animation-delay:0s"></i><i class="bn-streak" style="top:34%;animation-delay:.9s;animation-duration:1.9s"></i><i class="bn-streak" style="top:66%;animation-delay:.4s;animation-duration:2.9s"></i><i class="bn-streak" style="top:82%;animation-delay:1.5s"></i>
+<span id="bnKicker">VICTORY</span><h2 id="bnTitle">BLUE WINS</h2><p id="bnSub"></p>
+<div class="bn-actions"><button class="primary" onclick="hideBanner();newGame()">New game</button><button onclick="hideBanner()">View board</button></div>
+<a class="bn-star" href="https://github.com/pouyashaeri/BarricadeCoach" target="_blank" rel="noopener">Enjoyed the game? <b>★ Star it on GitHub</b></a></div></div>
 <script src="engine.js"></script>
 <script src="puzzles-data.js"></script>
 <script>
 const IC=(n,c='')=>'<svg class="ic '+c+'"><use href="#i-'+n+'"/></svg>',AR=IC('arrow','r'),E=engine(),$=a=>document.getElementById(a),B=$("board"),L="ABCDEFGHI",X=p=>40+40*E.x(p),Y=p=>360-40*E.y(p);
-const fmt=a=>typeof a==="number"?E.name(a):a,code=a=>a.length===2?E.id(a):a,BLUE="#69acff",RED="#ff7581",rand=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=a=>typeof a==="number"?E.name(a):a,code=a=>a.length===2?E.id(a):a,BLUE="#27e6ff",RED="#ff5148",rand=a=>a[Math.floor(Math.random()*a.length)];
 let colors=[BLUE,RED],sw=0,mySide=0,S,turn=0,base=0,log=[],keys=[],stack=[],saved=null,tab=0,busy=false,over="",mode="M",preview=null,proposed=null,err="",drag=null,highlight=null,best=null,bestScore=null,bestOutcome=null,judge=null,paths=false,job=0,worker=null,timer,pending=false,review="",notice="",puzzle,original,hints=0,attempts=0,xp=0,solved=0,streak=0,previous=-1,step=0,line=[],chapter=0,branch=0,auto=false,autoTimer;
 function valid(s,i,a){
 if(typeof a==="number"&&!E.moves(s,i).includes(a))return "Illegal pawn move";
 return E.play(s,i,a);
 }
 const OPP=()=>mySide&&tab===0?"Blue":"Red";
-function skin(){sw=tab===0&&mySide?1:0;colors=sw?[RED,BLUE]:[BLUE,RED];$("arena").classList.toggle("second",!!sw);$("youName").textContent=sw?"Pouya · You (Red)":"Pouya · You";$("redName").textContent=tab===0?(sw?"Blue · AI":"Red · AI"):"Red · Opponent"}
+function skin(){sw=tab===0&&mySide?1:0;colors=sw?[RED,BLUE]:[BLUE,RED];$("arena").classList.toggle("second",!!sw);$("blue").style.setProperty("--pc",colors[0]);$("red").style.setProperty("--pc",colors[1]);$("youName").textContent=sw?"You · Red":"You · Blue";$("redName").textContent=sw?"Opponent · Blue":"Opponent · Red"}
 function fromLine(str){
 let s=E.fresh();
 if(str)str.split(" ").forEach((c,k)=>{s=valid(s,k%2,code(c));if(typeof s==="string")throw Error(c+" "+s)});
@@ -335,17 +383,17 @@ return E.fresh();
 function cancelSearch(){
 job++;if(worker)worker.terminate();worker=null;clearInterval(timer);$("clock").textContent="";$("progress").hidden=true;
 }
-function search(i,cb){
-cancelSearch();let k=job,t=performance.now(),lv=i?$("level").selectedIndex:3,ms=+$("budget").value;
+function search(i,cb,o={}){
+cancelSearch();let k=job,t=performance.now(),st=o.st||S,lv=o.lv!==undefined?o.lv:i?$("level").selectedIndex:3,ms=o.ms||+$("budget").value;
 if(lv===2)ms=Math.min(ms,750);
-if(!i)ms=Math.min(ms,2200);
+if(!i&&!o.ms)ms=Math.min(ms,2200);
 $("progress").hidden=false;
 timer=setInterval(()=>{$("clock").textContent=((performance.now()-t)/1000).toFixed(1)+"s"},100);
 function finish(r){if(k!==job)return;cancelSearch();cb(r)}
 function fallback(){
 if(k!==job)return;
 if(worker)worker.terminate();worker=null;
-setTimeout(()=>{if(k===job)finish(E.choose(S,i,Math.min(ms,750),lv))},30);
+setTimeout(()=>{if(k===job)finish(E.choose(st,i,o.ms||Math.min(ms,750),lv))},30);
 }
 try{
 let src="const E=("+engine.toString()+")();onmessage=e=>postMessage(E.choose(...e.data))";
@@ -353,13 +401,40 @@ let url=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
 worker=new Worker(url);URL.revokeObjectURL(url);
 worker.onmessage=e=>finish(e.data);
 worker.onerror=e=>{e.preventDefault();fallback()};
-worker.postMessage([S,i,ms,lv]);
+worker.postMessage([st,i,ms,lv]);
 }catch(e){fallback()}
 }
 function say(title,text,info="",extra=""){
 if(tab===2&&title!=="Guided training"){teacher(title,text);lessonNote=title.startsWith("Try another")?"":title+" — "+text}
 if(tab===1&&title!=="Your challenge"){teacher(title,text+(info?"  "+info:""));if(title.startsWith("Correct"))setOK(true)}
 $("best").textContent=title;$("reason").textContent=text;$("info").textContent=info;$("feedback").textContent=extra;
+}
+
+// ---- mistake coaching ----
+// RECOVERY comes from tools/threshold.js: engine games played out from openings with a weak first player.
+// Rows: [score below this, steps behind, % won back by an equal engine, % won back against a stronger one, games]
+const RECOVERY=[];
+function tierOf(drop){return drop>=450?"Blunder":drop>=250?"Mistake":drop>=120?"Inaccuracy":""}
+function recoverText(score){
+if(score===null||score>-120||!RECOVERY.length)return "";
+let r=RECOVERY.find(x=>score<x[0])||RECOVERY[RECOVERY.length-1];
+return "In my engine test games, positions about "+r[1]+" behind were won back "+r[2]+"% of the time by an equally strong player and "+r[3]+"% against a stronger opponent ("+r[4]+" games).";
+}
+function explainMove(s,a,z){
+let n=[],opp=mySide&&tab===0?"Blue":"Red",d0=E.dist(z,0)-E.dist(s,0),g=E.dist(z,1)-E.dist(s,1);
+let opening=tab===0&&!base&&!mySide&&!log.length;
+if(opening&&typeof a==="string")n.push("A wall on the very first move costs about 2½ steps. Only the central step keeps you level.");
+else if(opening&&a!==E.id("E2"))n.push("Only the central step E2 keeps you level on move one. A sideways first step loses about one step.");
+if(typeof a==="string"){
+if(g<=0)n.push("This wall does not lengthen "+opp+"'s route at all, so it only spends a wall.");
+else if(d0>0&&g-d0<=1)n.push("This wall lengthens your own route by "+d0+" as well.");
+else if(g===1&&d0===0)n.push("This wall costs "+opp+" only one step, which is exactly the turn you spend on it. Look for walls worth two or more steps.");
+}else{
+if(d0>=0)n.push("This step does not shorten your route"+(d0>0?" (it makes it "+d0+" longer)":"")+".");
+let can=x=>E.moves(x,1).some(c=>Math.abs(E.x(c)-E.x(x.p[1]))+Math.abs(E.y(c)-E.y(x.p[1]))>1);
+if(can(z)&&!can(s))n.push("Stepping next to "+opp+" hands them a jump. Whoever steps adjacent first gives the other player the jump.");
+}
+return n;
 }
 function analyze(){
 if(tab!==0||over||turn)return;
@@ -368,10 +443,12 @@ search(0,r=>{
 best=r.a;if(best===null)return;
 bestScore=typeof r.score==="number"?r.score:null;bestOutcome=r.outcome===undefined?null:r.outcome;
 if(judge&&tab===0){
-let drop=judge.score!==null&&bestScore!==null?judge.score-bestScore:0;
-if(judge.outcome===1&&bestOutcome===-1)review+=" Warning: that move threw away a forced win.";
-else if(drop>=200)review+=" Warning: that move gave up about "+Math.round(drop/100)+" steps of advantage.";
-if(bestScore!==null&&bestScore<=-300&&log.length<=14)review+=" This early position is already very hard against this engine: look for walls that cost Red steps without slowing you.";
+let drop=judge.score!==null&&bestScore!==null?judge.score-bestScore:0,t=tierOf(drop),note=judge.notes.slice(0,2).join(" ");
+if(judge.outcome===1&&bestOutcome===-1)review+=" Blunder: that move threw away a forced win. "+note;
+else if(t)review+=" "+t+": that move gave up about "+(drop/100).toFixed(1).replace(".0","")+" steps. "+note;
+else if(note&&judge.opening)review+=" "+note;
+let rt=recoverText(bestScore);if(rt&&(t||bestScore<=-300))review+=" "+rt;
+else if(bestScore!==null&&bestScore<=-300&&log.length<=14)review+=" This early position is already very hard against this engine: look for walls that cost the opponent steps without slowing you.";
 }
 judge=null;
 let z=E.play(S,0,best),d=E.dist(z,0)-E.dist(S,0),g=E.dist(z,1)-E.dist(S,1);
@@ -388,18 +465,34 @@ mode="M";preview=null;proposed=null;err="";drag=null;highlight=null;notice="";pe
 }
 function clearMode(){clear();draw()}
 function posKey(s,t){return t+"|"+s.p+"|"+s.n+"|"+s.w.slice().sort().join("")}
+let bannerSeen=false,winner=-1,bannerT=0;
+function showBanner(){
+if(tab!==0||!over)return;
+clearTimeout(bannerT);
+bannerT=setTimeout(()=>{
+if(!over||tab!==0)return;
+let draw=over.startsWith("Draw"),col=draw?"#9fb4d0":colors[winner],name=draw?"DRAW":((winner^sw)?"RED":"BLUE")+" WINS",mine=winner===0,first=base===0?(mySide?1:0):-1,n=0;
+if(first>=0&&!draw)n=winner===first?Math.ceil(log.length/2):Math.floor(log.length/2);
+$("banner").style.setProperty("--bn",col);
+$("bnKicker").textContent=draw?"NO WINNER":mine?"VICTORY":"DEFEAT";
+$("bnTitle").textContent=name;
+$("bnSub").textContent=draw?"The same position occurred three times. Start a new game, or go back one turn and try a different plan.":mine?"You reached the goal row"+(n?" in "+n+" moves":"")+". Well played.":"The engine reached its goal row"+(n?" in "+n+" moves":"")+" first. Undo your last turn to try another plan, or start a new game.";
+$("banner").classList.add("show");
+},650);
+}
+function hideBanner(){clearTimeout(bannerT);$("banner").classList.remove("show")}
 function advance(a){
 let z=valid(S,turn,a);if(typeof z==="string")throw Error(z);
 if(!turn)stack.push({s:S,k:log.length,kk:keys.length,review});
 S=z;log.push(a);
-if(E.goal(S.p[turn],turn))over=turn?OPP()+" wins":"You win!";
+if(E.goal(S.p[turn],turn)){over=turn?OPP()+" wins":"You win!";winner=turn}
 turn=1-turn;
 let k=posKey(S,turn);keys.push(k);
 if(!over&&keys.filter(q=>q===k).length>=3)over="Draw by repetition";
 }
 function run(){
-skin();cancelSearch();clear();busy=!!turn&&!over;best=null;draw();record();
-if(over){say(over,over.startsWith("Draw")?"The same position occurred three times. Start another match or undo your last turn.":"The game ended on "+fmt(log[log.length-1])+". Start another match or undo your last turn.","",review);return}
+skin();if(!over)hideBanner();cancelSearch();clear();busy=!!turn&&!over;best=null;draw();record();
+if(over){if(!bannerSeen){bannerSeen=true;showBanner()}say(over,over.startsWith("Draw")?"The same position occurred three times. Start another match or undo your last turn.":"The game ended on "+fmt(log[log.length-1])+". Start another match or undo your last turn.","",review);return}
 if(!turn){analyze();return}
 say(OPP()+" is thinking…","Checking available walls, shortest routes and tactical replies.","",review);
 search(1,r=>{
@@ -418,14 +511,14 @@ if(finished)throw Error("Moves after victory");
 z=valid(z,t,a);if(typeof z==="string")throw Error(z);
 finished=E.goal(z.p[t],t);t=1-t;
 }
-judge=null;cancelSearch();stopAuto();tab=0;saved=null;layout();
-S=initial(b);turn=b===7?1:mySide;base=b;log=[];stack=[];review="";over="";busy=false;paths=false;keys=[posKey(S,turn)];
+judge=null;bannerSeen=false;hideBanner();cancelSearch();stopAuto();tab=0;saved=null;layout();
+S=initial(b);turn=b===7?1:mySide;base=b;log=[];stack=[];review=b?"":mySide?"You move second. If both pawns simply walk, the player who steps next to the other is jumped, and on the boards I could solve exactly the second player holds the edge. Keep your walls and let the opponent come to you.":"Opening tip: E2 is the only first move that keeps you level. On this board the second player holds the tempo, so plan a wall that flips who must step next to whom.";over="";busy=false;paths=false;keys=[posKey(S,turn)];
 if(b)$("level").selectedIndex=3;
 for(let a of actions)advance(a);
 run();window.scrollTo(0,0);
 }
 function switchTab(n){
-if(n===tab)return;
+if(n===tab)return;hideBanner();
 if(tab===0)saved={S,turn,base,log,keys,stack,over,review,paths,mySide};
 let dx=n>tab?"28px":"-28px";
 cancelSearch();stopAuto();clear();tab=n;busy=false;layout();swap(dx);
@@ -450,7 +543,7 @@ $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
 skin();
 $("coachLabel").textContent=tab===0?"TACTICAL COACH":tab===1?"PUZZLE COACH":"LESSON COACH";
-$("hint").innerHTML=IC("spark")+(tab===0?"Play best move":"Hint");
+hintLabel();
 $("undo").innerHTML=tab===1?IC("retry")+"Retry":IC("undo")+"Undo";
 }
 function act(a){
@@ -459,12 +552,12 @@ let z=valid(S,0,a);
 if(typeof z==="string"){notice=z;draw();return}
 if(tab===1){puzzleMove(a,z);return}
 if(tab===2){lessonMove(a,z);return}
-let old=best;judge=old!==null&&old!==a?{score:bestScore,outcome:bestOutcome}:null;advance(a);
+let old=best,notes=explainMove(S,a,z);judge=old!==null&&old!==a?{score:bestScore,outcome:bestOutcome,notes,opening:!base&&!mySide&&!log.length}:null;advance(a);
 review="You played "+fmt(a)+"."+(old===a?" Coach’s first choice.":old!==null?" Coach preferred "+fmt(old)+".":"");
 run();
 }
 function undo(){
-judge=null;
+judge=null;bannerSeen=false;hideBanner();
 if(preview){clearMode();return}
 if(tab===1){S=original;over="";log=[];clear();$("fill").style.width="0%";say("Try again","Find a move that satisfies the objective.");draw();return}
 if(tab===2){
@@ -562,7 +655,7 @@ const branches=[["A · Red advances into the jump","B · Red sidesteps to D6"],[
 function lesson(keep){
 stopAuto();chapter=$("chapter").selectedIndex;
 if(!keep)$("branch").innerHTML=branches[chapter].map(t=>"<option>"+t+"</option>").join("");
-branch=$("branch").selectedIndex;line=lines[chapter][branch].split(" ");step=0;S=E.fresh();log=[];turn=0;busy=false;over="";hints=0;paths=false;clear();
+branch=$("branch").selectedIndex;line=lines[chapter][branch].split(" ");step=0;lessonTok++;S=E.fresh();log=[];turn=0;busy=false;over="";hints=0;paths=false;clear();
 setOK(false);$("master").classList.remove("show");lessonNote="";lessonUI();say("Guided training","Follow the instructions above the board. Demonstrate plays the entire example.");draw();
 }
 function explanation(){
@@ -599,7 +692,19 @@ $("continue").innerHTML=over?(branch?"Next chapter "+AR:"Alternative response "+
 function lessonMove(a,z){
 let required=line[step*2];
 if(fmt(a)!==required){
-say("Try another continuation","Your move is legal. This example follows a different plan. Use Hint to reveal the instructional move.");setOK(false);clear();draw();return;
+let notes=explainMove(S,a,z),tok=++lessonTok;
+say("Try another continuation","Your move is legal. This example follows a different plan. "+notes.slice(0,2).join(" ")+" Use Hint to reveal the instructional move.");setOK(false);clear();draw();
+let zr=valid(S,0,code(required));
+if(typeof zr!=="string")search(1,r1=>{
+if(tok!==lessonTok)return;
+search(1,r2=>{
+if(tok!==lessonTok||typeof r1.score!=="number"||typeof r2.score!=="number")return;
+let drop=r2.score-r1.score,t=tierOf(drop);
+if(!t)return;
+say(t+": about "+(drop/100).toFixed(1).replace(".0","")+" steps worse",notes.slice(0,2).join(" ")+" "+recoverText(-r2.score)+" The lesson move "+required+" keeps you level.");
+},{st:z,ms:350,lv:3});
+},{st:zr,ms:350,lv:3});
+return;
 }
 let red=line[step*2+1],why=explanation(),d=E.dist(z,1)-E.dist(S,1);
 S=z;log.push(a);
@@ -631,7 +736,7 @@ if(!over){act(code(line[step*2]));return}
 if(!branch){$("branch").selectedIndex=1;lesson(true)}
 else{$("chapter").selectedIndex=(chapter+1)%4;lesson(false)}
 }
-let tipTitle="",tipBody="",tipOn=false,lessonNote="";
+let mcT=0,tipTitle="",tipBody="",tipOn=false,lessonNote="",lessonTok=0;
 function setTip(on){tipOn=on;$("tipBtn").classList.toggle("on",on)}
 function tip(){
 if(tab===0){
@@ -650,7 +755,12 @@ else if(tab===2)teacher($("chapter").selectedOptions[0].textContent+" · "+(over
 function teacher(title,text){
 $("mtitle").textContent=title;$("mbody").textContent=text;$("master").classList.add("show");
 }
-$("mclose").onclick=()=>{$("master").classList.remove("show");setTip(false)};
+$("mclose").onclick=()=>{clearTimeout(mcT);mcT=setTimeout(()=>{$("master").classList.remove("show");setTip(false)},200)};
+let hintText="";
+function hintLabel(){
+let t=tab===0?"Play best move":hints>0?"Hint · Do it":"Hint";
+if(t!==hintText){hintText=t;$("hint").innerHTML=IC("spark")+t}
+}
 function hint(){
 if(over||busy)return;
 let a;
@@ -659,7 +769,7 @@ if(best===null){pending=true;return}
 a=best;
 }else{
 hints++;
-if(hints===1){say("Strategic hint",tab===1?puzzle[5]:explanation());return}
+if(hints===1){say("Strategic hint",tab===1?puzzle[5]:explanation());hintLabel();return}
 a=tab===1?solutions()[0]:code(line[step*2]);
 if(a===undefined)return;
 say("Suggested move · "+fmt(a),tab===1?puzzle[5]:explanation());
@@ -679,7 +789,15 @@ let rules=[
 ["Maze construction","Red has entered a narrow corridor.","Close the shorter opening while leaving a longer legal escape.",9],
 ["Necessary retreats","A new wall changes your route.","Recalculate the shortest path, even if it initially goes backward.",11]
 ];
-$("school").innerHTML='<div class="panel"><span class="kicker">STRATEGY SCHOOL</span><h2>Recognize the pattern</h2><p>Before every move, check immediate wins, jump timing, remaining walls and the strongest opposing response.</p><p style="color:#ffda8e">Wall value = extra Red steps − extra Blue steps − 1.</p><p>This is a quick estimate. Future combinations and defensive walls can justify a negative immediate value.</p></div>'+rules.map((r,k)=>'<div class="rule"><h3>'+(k+1)+'. '+r[0]+'</h3><p style="color:#ffacb4"><b>IF</b> '+r[1]+'</p><p style="color:#79e8bd"><b>THEN</b> '+r[2]+'</p><button onclick="practice('+r[3]+')">Practice this pattern '+AR+'</button></div>').join("");
+let rec=RECOVERY.filter(r=>r[0]<=-80).map(r=>"<tr><td>"+r[1]+"</td><td>"+r[2]+"%</td><td>"+r[3]+"%</td></tr>").join("");
+let parity='<div class="panel"><span class="kicker">PARITY &amp; TEMPO</span><h2>Who is ahead before anything happens?</h2>'
++'<p><b>The meeting rule.</b> When the pawns face each other with one empty square between them, the player who has to step into that square gives the other a jump: two squares in one turn. If both sides simply walk forward on the standard board, the first player is the one who has to step.</p>'
++'<p><b>Solved small boards.</b> I solved small boards exactly. With no walls (and with a few walls on the smallest boards) the second player wins every odd board, 3×3, 5×5, 7×7 and 9×9, and the first player wins every even board, 4×4, 6×6 and 8×8. The real game with ten walls each is too big to solve, so on 9×9 this is strong evidence, not proof.</p>'
++'<p><b>The opening.</b> Of the 131 legal first moves only the central step E2 keeps you level. D1 and F1 lose about one step and every wall loses about 2½. Red answers a quiet opening with E8, so the first player starts a tempo behind and needs a wall that changes who must step next to whom.</p>'
++'<p><b>Using it.</b> As the first player, save walls for the moment the pawns are two squares apart and look for one that costs the opponent two steps while costing you none. As the second player, walk forward, keep your walls and let the opponent come to you. Choose <i>Play as Red</i> in Settings to practise the second seat.</p>'
++(rec?'<p><b>How far behind is too far?</b> Engine games played from weak openings, by how far behind the player was at the start:</p><table class="rec"><tr><th>Behind by</th><th>Equal engines win back</th><th>Against a stronger engine</th></tr>'+rec+'</table><p style="color:#8da4c2;font-size:11px">Equal-strength engines recover from far more than a human against this engine would. Use the right column as a guide to what is realistic. Full tables are in docs/THRESHOLDS.md.</p>':'')
++'</div>';
+$("school").innerHTML=parity+'<div class="panel"><span class="kicker">STRATEGY SCHOOL</span><h2>Recognize the pattern</h2><p>Before every move, check immediate wins, jump timing, remaining walls and the strongest opposing response.</p><p style="color:#ffda8e">Wall value = extra Red steps − extra Blue steps − 1.</p><p>This is a quick estimate. Future combinations and defensive walls can justify a negative immediate value.</p></div>'+rules.map((r,k)=>'<div class="rule"><h3>'+(k+1)+'. '+r[0]+'</h3><p style="color:#ffacb4"><b>IF</b> '+r[1]+'</p><p style="color:#79e8bd"><b>THEN</b> '+r[2]+'</p><button onclick="practice('+r[3]+')">Practice this pattern '+AR+'</button></div>').join("");
 }
 function practice(k){switchTab(1);$("filter").value="0";randomPuzzle(k);window.scrollTo(0,0)}
 function point(e){let p=B.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(B.getScreenCTM().inverse())}
@@ -724,48 +842,71 @@ let w=snap(e);
 if(w&&w===preview&&proposed)act(w);else{peek(w);draw()}
 }
 };
+// neon battle-robot helmets: k=0 your hero (side fins, crest, visor, grilled faceplate), k=1 the opponent (horns, slit eyes, fangs)
+// c is a colour or "currentColor"
+const HEAD=["M-9 -9H9L10.2 -1.5L8 6.5L4.2 9.4H-4.2L-8 6.5L-10.2 -1.5Z","M-9 -9H9L10.4 -2L7.6 7L3.4 9.4H-3.4L-7.6 7L-10.4 -2Z"];
+function robot(c,k){
+let st=' stroke="'+c+'" stroke-linejoin="miter"';
+let top=k?'<path d="M-7 -8L-13.6 -14.6L-12.2 -9.2L-9.6 -6.2ZM7 -8L13.6 -14.6L12.2 -9.2L9.6 -6.2ZM-1.7 -9.4L0 -15.4L1.7 -9.4Z" fill="'+c+'"/>'
+:'<path d="M-8.6 -8L-12.8 -15.4L-10.4 -15.4L-6.8 -8ZM8.6 -8L12.8 -15.4L10.4 -15.4L6.8 -8ZM-3.2 -9.5L-2 -13.6H2L3.2 -9.5Z" fill="'+c+'"/>';
+let face=k?'<path d="M-8.4 -5.2L-1.8 -2.6V-0.2L-7.4 -2.8ZM8.4 -5.2L1.8 -2.6V-0.2L7.4 -2.8Z" fill="#fff"/><path d="M-5.8 3.2L-3.9 6L-2 3.2L0 6L2 3.2L3.9 6L5.8 3.2" fill="none"'+st+' stroke-width="1.5"/>'
+:'<path d="M-8 -4.8L-1.6 -3.5V-0.8L-7 -1.4ZM8 -4.8L1.6 -3.5V-0.8L7 -1.4Z" fill="#fff"/><path d="M-5.6 2.2H5.6L4.2 8.4H-4.2Z" fill="'+c+'" fill-opacity=".4"'+st+' stroke-width="1.2"/><path d="M-2.4 3.5V7.2M0 3.5V7.2M2.4 3.5V7.2" fill="none"'+st+' stroke-width="1.1"/>';
+return top+'<path d="'+HEAD[k]+'" fill="#03070d"'+st+' stroke-width="2.2"/><path d="'+HEAD[k]+'" fill="'+c+'" fill-opacity=".16"/>'+face;
+}
+function hx(h,sa,l){
+let c=(1-Math.abs(2*l-1))*sa,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,q=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60)%6];
+return "#"+q.map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("");
+}
 function draw(){
 syncSelects();
-let z=proposed||S,s='<defs>';
-for(let i=0;i<2;i++){let c=i^sw;s+='<radialGradient id="orb'+i+'" cx="30%" cy="20%" r="85%"><stop stop-color="'+(c?'#ffc9b6':'#ccedff')+'"/><stop offset=".55" stop-color="'+colors[i]+'"/><stop offset="1" stop-color="'+(c?'#c02e47':'#205ab7')+'"/></radialGradient>'}
-s+='</defs><rect x="18" y="18" width="364" height="364" rx="5" fill="#0a1018" stroke="#33445b"/>';
-function txt(a,b,t,c="#8da4c2"){s+='<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="11" font-weight="650" fill="'+c+'">'+t+'</text>'}
-function rect(a,b,w,h,c,r=3){s+='<rect x="'+(a-w/2)+'" y="'+(b-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+let z=proposed||S,s='<defs>'
++'<filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
++'<filter id="gl2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
++'<radialGradient id="floor" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#0b1a2e"/><stop offset="1" stop-color="#03060c"/></radialGradient></defs>';
+s+='<rect x="18" y="18" width="364" height="364" rx="4" fill="url(#floor)"/>';
+s+='<rect x="18" y="18" width="364" height="364" rx="4" fill="none" stroke="#22d8f5" stroke-width="1.6" opacity=".85" filter="url(#gl)"/>';
+function txt(a,b,t,c="#3fb8d4"){s+='<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+c+'" opacity=".8">'+t+'</text>'}
 function dot(a,b,r,c){s+='<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'"/>'}
 for(let a=0;a<9;a++){txt(X(a),12,L[a]);txt(8,Y(9*a)+4,a+1)}
 for(let p=0;p<81;p++){
-rect(X(p),Y(p),34,34,p>71?"#203f65":p<9?"#432933":p%2?"#232e40":"#273447");
-if(p>71||p<9)rect(X(p),Y(p)+(p<9?14:-14),22,2,p>71?"#4976a7":"#894453");
+let goal=p>71?colors[1]:p<9?colors[0]:null;
+s+='<rect x="'+(X(p)-17)+'" y="'+(Y(p)-17)+'" width="34" height="34" rx="2" fill="'+(goal?goal+"30":p%2?"#07121f":"#081626")+'" stroke="#19b7d9" stroke-opacity="'+(goal?".16":".3")+'" stroke-width="1"/>';
 }
+s+='<g filter="url(#gl)"><path d="M'+(X(72)-17)+' '+(Y(72)-17)+'H'+(X(80)+17)+'" stroke="'+colors[1]+'" stroke-width="2.6" stroke-linecap="round"/><path d="M'+(X(0)-17)+' '+(Y(0)+17)+'H'+(X(8)+17)+'" stroke="'+colors[0]+'" stroke-width="2.6" stroke-linecap="round"/></g>';
 for(let i=0;i<2;i++){
 let key=i?"r":"b",delta=E.dist(z,i)-E.dist(S,i);
 $(key+"p").textContent=E.name(S.p[i]);
 $(key+"d").textContent=E.dist(z,i)+(delta?" (+"+delta+")":"");
 $(i?"red":"blue").classList.toggle("active",turn===i&&!over);
-$(key+"s").innerHTML=Array.from({length:10},(_,k)=>'<i style="background:'+T(k<S.n[i]?colors[i]:"#374257")+'"></i>').join("")+'<small>'+S.n[i]+'/10</small>';
-if(paths||preview)s+='<polyline points="'+E.route(z,i).map(p=>(X(p)+(i?3:-3))+","+Y(p)).join(" ")+'" fill="none" stroke="'+colors[i]+'" stroke-width="3" opacity=".85" stroke-dasharray="4 5"/>';
+$(key+"s").innerHTML=Array.from({length:10},(_,k)=>k<S.n[i]?'<i style="background:'+colors[i]+';box-shadow:0 0 6px '+colors[i]+'"></i>':'<i style="background:'+T("#2a3548")+'"></i>').join("")+'<small>'+S.n[i]+'/10</small>';
 }
-if(mode!=="M")for(let k=0;k<72;k++)if(E.x(k)<8)dot(X(k)+20,Y(k)-20,2.5,"#91a5bd");
-function wall(w,c){let a=E.id(w.slice(1)),h=w[0]==="H";rect(X(a)+20,Y(a)-20,h?77:7,h?7:77,c,2)}
-for(let w of S.w)wall(w,w===log[log.length-1]?"#ffacb2":"#d5e1ee");
+for(let i=0;i<2;i++)if(paths||preview)s+='<polyline filter="url(#gl)" points="'+E.route(z,i).map(p=>(X(p)+(i?3:-3))+","+Y(p)).join(" ")+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.6" opacity=".9" stroke-dasharray="3 6" stroke-linecap="round"/>';
+if(mode!=="M")for(let k=0;k<72;k++)if(E.x(k)<8)dot(X(k)+20,Y(k)-20,2.2,"#22d8f5\" opacity=\".7");
+// walls are white tinted toward the theme; the wall you just placed (or the reply to it) glows light green
+let lastWall=null;for(let k=log.length-1;k>=Math.max(0,log.length-2);k--)if(typeof log[k]==="string"){lastWall=log[k];break}
+function wallRect(w,wd,c,extra=""){let a=E.id(w.slice(1)),h=w[0]==="H",cx=X(a)+20,cy=Y(a)-20,W=h?77:wd,H=h?wd:77;return '<rect x="'+(cx-W/2)+'" y="'+(cy-H/2)+'" width="'+W+'" height="'+H+'" rx="'+(wd/2)+'" fill="'+c+'"'+extra+'/>'}
+let wg="",wc="";
+for(let w of S.w){let last=w===lastWall;wg+=wallRect(w,7,last?"#4dff8a":"#22d8f5",' opacity="'+(last?".75":".5")+'"');wc+=wallRect(w,3,last?"#c9ffdc":"#e6f3ff")}
+s+='<g filter="url(#gl)">'+wg+'</g>'+wc;
 if(preview){
 let p=E.id(preview.slice(1)),c=err?"#ff4761":highlight===preview?"#ffda82":"#4aefab";
-wall(preview,c);dot(X(p)+20,Y(p)-20,9,c);if(err)txt(X(p)+20,Y(p)-16,"×","#10202b");else s+='<path d="M'+(X(p)+16.5)+' '+(Y(p)-20)+'l2.6 2.8 4.6-5.6" fill="none" stroke="#10202b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+s+='<g filter="url(#gl)">'+wallRect(preview,5,c)+'</g>';dot(X(p)+20,Y(p)-20,9,c);if(err)txt(X(p)+20,Y(p)-16,"×","#10202b");else s+='<path d="M'+(X(p)+16.5)+' '+(Y(p)-20)+'l2.6 2.8 4.6-5.6" fill="none" stroke="#10202b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 if(!busy&&!over&&mode==="M")for(let p of E.moves(S,0)){
-let gold=highlight===p;
-dot(X(p),Y(p),13,gold?"#ffd36c33":"#68b2ff20");dot(X(p),Y(p),gold?8:5.5,gold?"#ffd473":colors[0]);
+let gold=highlight===p,c=gold?"#ffd473":colors[0],x=X(p),y=Y(p),k=gold?5.5:4;
+s+='<g filter="url(#gl)"><rect x="'+(x-14)+'" y="'+(y-14)+'" width="28" height="28" rx="3" fill="'+c+'" fill-opacity="'+(gold?".18":".08")+'" stroke="'+c+'" stroke-width="1.4" stroke-opacity=".85"/><path d="M'+x+' '+(y-k)+'L'+(x+k)+' '+y+'L'+x+' '+(y+k)+'L'+(x-k)+' '+y+'Z" fill="'+c+'"/></g>';
 }
 S.p.forEach((p,i)=>{
-dot(X(p),Y(p)+2,14,"#0d121a88");dot(X(p),Y(p),13,"url(#orb"+i+")");txt(X(p),Y(p)+4,i?"↓":"↑","white");
-if(!over&&turn===i)s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="15.5" fill="none" stroke="'+colors[i]+'" stroke-width="1.5"/>';
+let x=X(p),y=Y(p)+1,c=colors[i];
+s+='<g transform="translate('+x+' '+y+')"><g filter="url(#gl)">'+robot(c,i)+'</g>'+(!over&&turn===i?'<path class="pr" d="'+HEAD[i]+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>':'')+'</g>';
 });
-B.innerHTML=T(s);
+let nh=cfg.theme===0?190:217;
+B.innerHTML=T(s.replace(/#22d8f5/g,hx(nh,1,.55)).replace(/#19b7d9/g,hx(nh,1,.46)).replace(/#3fb8d4/g,hx(nh,.6,.55)));
 $("status").textContent=over||(busy?OPP()+" is thinking…":notice||err||(preview?preview+" · "+(drag?"Release to place":"Tap again to confirm"):mode==="M"?"Your turn · you move upward":"Choose a wall intersection"));
 $("status").style.color=notice||err?"#ff8994":preview||over?"#75e9b8":busy?"#ff969d":"#a9cbff";
 $("confirm").hidden=!proposed||!!drag||auto;
 for(let o of ["M","H","V"]){$(o).classList.toggle("active",mode===o);$(o).disabled=busy||!!over||auto||(o!=="M"&&!S.n[0])}
-$("hint").disabled=busy||!!over||auto;$("undo").disabled=tab===0?!stack.length&&!preview:tab===2?!step&&!preview:false;
+hintLabel();$("hint").disabled=busy||!!over||auto;$("undo").disabled=tab===0?!stack.length&&!preview:tab===2?!step&&!preview:false;
 $("continue").disabled=auto;$("level").disabled=$("budget").disabled=busy;
 $("pathButton").style.color=paths?"#79baff":"#e4edff";
 let vals=tab===1?[solved,streak,xp]:[tab===0?(base===7?7:base)+Math.ceil((log.length-(base===7?1:mySide))/2):step,E.dist(S,1)-E.dist(S,0),S.n[0]-S.n[1]];
@@ -790,7 +931,7 @@ for(let i=0;i<N;i++){
 const th=i/N*2*Math.PI,k=sm(Math.max(0,Math.min(1,(m-.8)/.2)));
 const soft=16+4.6*Math.cos(3*th),base=16+((soft+(triR(th)-soft)*k)-16)*m;
 const wob=a*(Math.sin(2*th+t*.0011+seed)*.55+Math.sin(3*th-t*.0014+seed*2)*.35+Math.sin(4*th+t*.0017+seed*3)*.1);
-const r=base*(1+wob);P.push([r*Math.cos(th),r*Math.sin(th)])
+const r=base*(1+wob)*.78;P.push([r*Math.cos(th),r*Math.sin(th)])
 }
 let d="M"+P[0][0].toFixed(2)+" "+P[0][1].toFixed(2);
 for(let i=0;i<N;i++){
@@ -831,7 +972,7 @@ const THEMES=[
 ["Golden Hour","Honey light on dark wood",-170,.8],
 ["Neon Orchid","Electric magenta after dark",95,1]
 ];
-const KEEP=["#69acff","#acdaff","#2465cf","#ccedff","#205ab7","#203f65","#4976a7","#1d3658","#17263c","#466fa7","#ff7581"];
+const KEEP=["#69acff","#acdaff","#2465cf","#ccedff","#205ab7","#203f65","#4976a7","#1d3658","#17263c","#466fa7","#ff7581","#27e6ff","#ff5148"];
 let cfg=Object.assign({theme:0,anim:true,level:3,budget:3000,side:0},JSON.parse(localStorage.getItem("bc-settings")||"{}"));
 function save(){try{localStorage.setItem("bc-settings",JSON.stringify(cfg))}catch(e){}}
 function shift(hex,hs,ss){
@@ -847,7 +988,7 @@ return "#"+q.map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("")
 function T(str){let t=THEMES[cfg.theme];if(!t[2]&&t[3]===1)return str;return str.replace(/#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?\b/g,m=>shift(m,t[2],t[3]))}
 function applyTheme(){
 let t=THEMES[cfg.theme],r=document.documentElement;
-r.style.setProperty("--hs",t[2]);r.style.setProperty("--ss",t[3]);
+r.style.setProperty("--hs",t[2]);r.style.setProperty("--nh",cfg.theme===0?190:217);r.style.setProperty("--ss",t[3]);
 r.classList.toggle("calm",!cfg.anim);
 let m=document.querySelector('meta[name=theme-color]');if(m)m.content=shift("#182e4e",t[2],t[3]);
 }
@@ -916,6 +1057,9 @@ $("level").selectedIndex=cfg.level;$("budget").value=cfg.budget;applyTheme();
 function syncSelects(){document.querySelectorAll("select").forEach(x=>x._sync&&x._sync())}
 $("budget").onchange=()=>{if(!busy&&!over)analyze()};
 if(navigator.standalone)document.documentElement.classList.add("ios-app");
+document.querySelector(".logo").innerHTML='<svg viewBox="-14 -16 28 26" aria-hidden="true">'+robot("currentColor",0)+"</svg>";
+document.querySelector("#blue .avatar").innerHTML='<svg viewBox="-14 -16 28 26" aria-hidden="true">'+robot("currentColor",0)+"</svg>";
+document.querySelector("#red .avatar").innerHTML='<svg viewBox="-14 -16 28 26" aria-hidden="true">'+robot("currentColor",1)+"</svg>";
 newGame();
 </script>
 </body>
