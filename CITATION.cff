@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, its research tables or its puzzle set, please cite it and link to the GitHub page."
+title: "Barricade Coach: a Quoridor-style game with an AI coach, and research data"
+type: software
+authors:
+  - family-names: "Shaeri"
+    given-names: "Pouya"
+repository-code: "https://github.com/pouyashaeri/BarricadeCoach"
+url: "https://github.com/pouyashaeri/BarricadeCoach"
+license: MIT
+date-released: "2026-12-27"
+keywords:
+  - quoridor
+  - board game
+  - game AI
+  - alpha-beta search
+  - game-based learning

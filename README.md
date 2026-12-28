@@ -49,7 +49,7 @@ Each turn you move one square, jump over the other pawn, or drop a wall. Walls c
 
 ## What the research found
 
-The engine was used to study the game itself. The details and the scripts to reproduce them are in [docs/RESEARCH.md](docs/RESEARCH.md).
+The engine was used to study the game itself. All results are collected as tables in the [research folder](research/README.md), with the scripts to reproduce them. **If you use them, please cite this GitHub page** (see [how to cite](research/README.md#how-to-cite)). The longer notes are in [docs/RESEARCH.md](docs/RESEARCH.md).
 
 - **Parity decides the pure race.** Solved exactly, the second player wins every odd board (3×3, 5×5, 7×7, 9×9 without walls) and the first player wins every even board. The first player starts a tempo behind on 9×9, so walls are how you flip it.
 - **A wall on move one is never right.** Of 131 legal first moves only the central step keeps you level.

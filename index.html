@@ -47,9 +47,6 @@ h1 span{color:var(--blue)}
 .brand h1 span{--c:var(--blue);animation-delay:0s}
 .brand small{--c:var(--muted);animation-delay:.25s}
 @keyframes shine{0%,12%{background-position:100% 0}62%,100%{background-position:0% 0}}
-.brand.go h1,.brand.go h1 span,.brand.go small{animation:shineh 4.2s cubic-bezier(.45,0,.55,1) .5s both}
-.brand.go h1{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--blue) 55%,transparent))}
-@keyframes shineh{0%{background-position:100% 0}100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.brand h1,.brand h1 span,.brand small{animation:none!important;color:var(--c);background:none}}
 html.calm .brand h1,html.calm .brand h1 span,html.calm .brand small{animation:none!important;color:var(--c);background:none}
 small{font-size:10px;color:var(--muted)}

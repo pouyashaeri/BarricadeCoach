@@ -1,5 +1,7 @@
 # Research notes
 
+> The results are also collected as tables in the [research folder](../research/README.md). If you use them, please cite <https://github.com/pouyashaeri/BarricadeCoach>.
+
 How the puzzle bank was built, what the experiments found, and how to rerun them. Everything here is reproducible with the
 scripts in `tools/` and `test/`.
 
@@ -65,7 +67,7 @@ experiments can be repeated.
 
 Mirroring the board left to right, or rotating it 180 degrees and swapping the players, must not change the engine's score. This
 is checked on random positions reached by random play, and `choose()` must always return a legal move. Result: 0 differences in
-200 comparisons.
+120 comparisons.
 
 ## 5. Puzzle bank (`tools/mine.js`, `tools/endgames.js`, `tools/build_puzzles.js`)
 
