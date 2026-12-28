@@ -43,6 +43,8 @@ npm test
 
 - `test/rules.test.js` checks the rules against a second, separate implementation.
 - `test/search.test.js` checks the AI always plays legal moves and handles a few must-win spots.
+- `test/puzzles.test.js` checks every generated puzzle is legal and re-verifies the endgames against the exact solver.
+- `test/symmetry.test.js` checks the engine scores a position the same when it is mirrored or the colours are swapped.
 - `node test/arena.js` plays two engine versions against each other.
 
 ## Privacy
