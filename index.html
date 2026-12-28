@@ -105,13 +105,15 @@ h1{white-space:nowrap}
 .tabs{position:relative;overflow:hidden}
 .tabs button{position:relative;z-index:1;background:transparent;color:hsl(calc(214 + var(--hs)) calc(28.5% * var(--ss)) 67.6%);border:none;font-size:11px;padding:6px 2px;transition:color .3s}
 .tabs .active{background:transparent;color:#fff}
-#glider{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 15px)/4);border-radius:4px;background:linear-gradient(160deg,hsl(calc(211 + var(--hs)) calc(100% * var(--ss)) 79% / .4),hsl(calc(219 + var(--hs)) calc(72% * var(--ss)) 59% / .18));border:1px solid hsl(calc(212 + var(--hs)) calc(100% * var(--ss)) 87% / .4);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 14px hsl(calc(215 + var(--hs)) calc(64% * var(--ss)) 42% / .38);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .32s cubic-bezier(.3,.7,.2,1);will-change:transform;pointer-events:none}
-@keyframes swapIn{from{opacity:0;filter:blur(12px);transform:scale(.99)}to{opacity:1;filter:blur(0);transform:none}}
-.swap{animation:swapIn .28s cubic-bezier(.3,.7,.3,1) backwards}
+#glider{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 15px)/4);border-radius:4px;background:linear-gradient(160deg,hsl(calc(211 + var(--hs)) calc(100% * var(--ss)) 79% / .4),hsl(calc(219 + var(--hs)) calc(72% * var(--ss)) 59% / .18));border:1px solid hsl(calc(212 + var(--hs)) calc(100% * var(--ss)) 87% / .4);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 14px hsl(calc(215 + var(--hs)) calc(64% * var(--ss)) 42% / .38);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .55s cubic-bezier(.3,1.25,.45,1);will-change:transform;pointer-events:none}
+#glider.glide{animation:glide .55s ease-in-out}
+@keyframes glide{0%,100%{scale:1 1;filter:brightness(1)}40%{scale:1.16 1.1;filter:brightness(1.35) drop-shadow(0 8px 14px hsl(calc(215 + var(--hs)) calc(80% * var(--ss)) 55% / .55))}}
+@keyframes swapIn{0%{opacity:0;filter:blur(18px);transform:scale(.985)}55%{opacity:.85}100%{opacity:1;filter:blur(0);transform:none}}
+.swap{animation:swapIn .5s cubic-bezier(.25,.7,.3,1) backwards}
 @media (display-mode:standalone){main{padding-top:calc(env(safe-area-inset-top) + 30px)}}
 .ios-app main{padding-top:calc(env(safe-area-inset-top) + 30px)}
-@media (prefers-reduced-motion:reduce){#glider,.master{transition:none}.swap{animation:none!important}}
-html.calm .swap{animation:none!important}
+@media (prefers-reduced-motion:reduce){#glider,.master{transition:none}#glider.glide{animation:none}.swap{animation:none!important}}
+html.calm .swap,html.calm #glider.glide{animation:none!important}
 .settings{margin-bottom:6px;justify-content:flex-start}
 .settings select{flex:1}
 #level{flex:1.5!important}
@@ -554,7 +556,7 @@ for(let id of ["arena","school"]){let el=$(id);el.style.setProperty("--dx",dx);e
 }
 function layout(){
 for(let k=0;k<4;k++)$("tab"+k).classList.toggle("active",k===tab);
-let gl=$("glider");if(gl.style.getPropertyValue("--i")!==String(tab)){gl.style.setProperty("--i",tab)}
+let gl=$("glider");if(gl.style.getPropertyValue("--i")!==String(tab)){gl.style.setProperty("--i",tab);gl.classList.remove("glide");void gl.offsetWidth;gl.classList.add("glide")}
 $("arena").hidden=tab===3;$("school").hidden=tab!==3;
 $("settings").hidden=tab!==0;$("tipBtn").hidden=tab===3;$("infoBtn").hidden=tab!==1&&tab!==2;$("new").hidden=tab===1||tab===2;$("training").hidden=tab===0;
 $("filterRow").hidden=tab!==1;$("trainPanel").hidden=tab===1||tab===2;$("advice").hidden=tab===1||tab===2;$("lessonSelect").hidden=tab!==2;
