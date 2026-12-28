@@ -58,7 +58,7 @@ for(let k of q)for(let j of rev[k])if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[
 return cache={g,v,d};
 }
 /* ---------- fast search core (typed arrays, make/unmake) ---------- */
-const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0};
+const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1};
 const WIN=30000,INF=32000,MAXP=64,TT_BITS=19,TT_MASK=(1<<TT_BITS)-1,TIMEOUT={};
 const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324);
 for(let a=0;a<81;a++){
@@ -135,6 +135,17 @@ function structural(w){
 const o=w>>6,r=(w>>3)&7,c=w&7,k=r*8+c;
 if(o===0)return !HW[k]&&!VW[k]&&!(c>0&&HW[k-1])&&!(c<7&&HW[k+1]);
 return !VW[k]&&!HW[k]&&!(r>0&&VW[k-8])&&!(r<7&&VW[k+8]);
+}
+// quiet candidates: walls that do not touch a shortest path now but extend an existing wall into a longer line (offset 2 along the line)
+const QW=new Int16Array(64);
+function quietList(){
+let q=0;
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+const k=r*8+c;
+if(HW[k]){if(c>=2)QW[q++]=k-2;if(c<=5)QW[q++]=k+2}
+if(VW[k]){if(r>=2)QW[q++]=64+k-16;if(r<=5)QW[q++]=64+k+16}
+}
+return q;
 }
 function setWall(w,on){
 const o=w>>6,r=(w>>3)&7,c=w&7,k=r*8+c,a1=r*9+c,v=on?1:0;
@@ -265,6 +276,20 @@ let tl=L[k+wallStart];L[k+wallStart]=L[bi];L[bi]=tl;let ts=S[k+wallStart];S[k+wa
 // a transposition-table wall must survive the cut
 n=wallStart+wk;
 }
+if(params.quiet&&nw[t]&&depth>=params.quietDepth){
+const qn=quietList();let added=0;
+nw[t]--;
+for(let z=0;z<qn&&added<params.quiet;z++){
+const w=QW[z];
+if(stamp[w]===stampId||!structural(w))continue;
+stamp[w]=stampId;
+if(!wallMaps(w,t,ply))continue;
+const sc=-evalFor(u,ply+1);
+setWall(w,false);
+L[n]=100+w;S[n]=sc;n++;added++;
+}
+nw[t]++;
+}
 let best=-INF,bestM=-1;const alpha0=alpha;
 for(let i=0;i<n;i++){
 let bi=i;for(let q=i+1;q<n;q++)if(S[q]>S[bi])bi=q;
@@ -351,6 +376,15 @@ const c=addCandidates(0,j,Du,tmp,0);
 for(let k=0;k<c;k++){
 const w=tmp[k];
 if(wallMaps(w,i,0)){setWall(w,false);L0.push({m:100+w,v:-INF})}
+}
+if(params.quiet&&params.quietRoot){
+const qn=quietList();
+for(let z=0;z<qn;z++){
+const w=QW[z];
+if(stamp[w]===stampId||!structural(w))continue;
+stamp[w]=stampId;
+if(wallMaps(w,i,0)){setWall(w,false);L0.push({m:100+w,v:-INF})}
+}
 }
 }
 // static ordering of root moves

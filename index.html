@@ -288,6 +288,9 @@ html.calm .bn-card::before,html.calm .bn-card::after{transform:scaleX(1)!importa
 <div class="setnote">Red moves second and starts with the opponent’s first move. Your pawn stays at the bottom of the board. Applies from the next new game.</div>
 <div class="sethead">LOOK &amp; FEEL</div>
 <div class="setrow"><span>Animations</span><button class="switch" id="setAnim" role="switch" aria-label="Animations"></button></div>
+<div class="sethead">SAVED GAMES</div>
+<div class="setnote" id="lossNote" style="margin-top:0"></div>
+<div class="row" style="gap:6px;flex-wrap:wrap"><button onclick="downloadLosses()">Download</button><button onclick="copyLosses()">Copy</button><button onclick="clearLosses()">Clear</button></div>
 <div class="sethead">ABOUT</div>
 <div class="setnote" style="margin:0">Built by Pouya (<a href="https://github.com/pouyashaeri" target="_blank" rel="noopener" style="color:#9fe8ff">@pouyashaeri</a>). Free and open source: <a href="https://github.com/pouyashaeri/BarricadeCoach" target="_blank" rel="noopener" style="color:#ffe7a8">★ star the repo</a> if you like it.</div>
 </div></div>
@@ -359,7 +362,6 @@ html.calm .bn-card::before,html.calm .bn-card::after{transform:scaleX(1)!importa
 </section>
 <button id="continue" hidden onclick="nextTraining()">Next puzzle <svg class="ic r"><use href="#i-arrow"/></svg></button>
 <div class="metrics"><div><b id="stat1">0</b><small id="label1">Your moves</small></div><div><b id="stat2">0</b><small id="label2">Route advantage</small></div><div><b id="stat3">0</b><small id="label3">Wall advantage</small></div></div>
-<details id="replays"><summary>Replay your previous games</summary><button onclick="newGame(7)">Turn 7 · Test the HH5 defense</button><button onclick="newGame(29)">Turn 29 · Test the old movement loop</button><p>These positions are reconstructed from your screenshots. The opponent calculates its own responses.</p></details>
 <details><summary>Move history & game record</summary><div id="history"></div><div id="recordTools"><textarea id="record" rows="3" spellcheck="false"></textarea><div class="row"><button onclick="copyGame()">Copy game</button><button onclick="loadGame()">Load game</button></div><small id="message"></small></div></details>
 <details><summary>How to play</summary><p>Blue wins on rank 9. Red wins on rank 1. Move one square, jump over an adjacent opponent or place a wall each turn.</p><p>Drag your wall onto the board or tap the orientation and then an intersection. Confirm a green preview. Crossings, overlaps and complete blockades are forbidden.</p><p>HD7 covers D and E between ranks 7 and 8. VG5 separates G and H across ranks 5 and 6.</p><p>Routes show shortest walking distances ignoring pawn occupancy. Actual turn counts can differ because of jumps.</p></details>
 </div>
@@ -513,7 +515,7 @@ if(!over&&keys.filter(q=>q===k).length>=3)over="Draw by repetition";
 }
 function run(){
 skin();if(!over)hideBanner();cancelSearch();clear();busy=!!turn&&!over;best=null;draw();record();
-if(over){if(!bannerSeen){bannerSeen=true;showBanner()}say(over,over.startsWith("Draw")?"The same position occurred three times. Start another match or undo your last turn.":"The game ended on "+fmt(log[log.length-1])+". Start another match or undo your last turn.","",review);return}
+if(over){if(!bannerSeen){bannerSeen=true;keepGame();showBanner()}say(over,over.startsWith("Draw")?"The same position occurred three times. Start another match or undo your last turn.":"The game ended on "+fmt(log[log.length-1])+". Start another match or undo your last turn.","",review);return}
 if(!turn){analyze();return}
 say(OPP()+" is thinking…","Checking available walls, shortest routes and tactical replies.","",review);
 search(1,r=>{
@@ -561,7 +563,7 @@ $("arena").hidden=tab===3;$("school").hidden=tab!==3;
 $("settings").hidden=tab!==0;$("tipBtn").hidden=tab===3;$("infoBtn").hidden=tab!==1&&tab!==2;$("new").hidden=tab===1||tab===2;$("training").hidden=tab===0;
 $("filterRow").hidden=tab!==1;$("trainPanel").hidden=tab===1||tab===2;$("advice").hidden=tab===1||tab===2;$("lessonSelect").hidden=tab!==2;
 $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
-$("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
+$("recordTools").hidden=tab!==0;
 skin();
 $("coachLabel").textContent=tab===0?"TACTICAL COACH":tab===1?"PUZZLE COACH":"LESSON COACH";
 hintLabel();
@@ -1008,7 +1010,25 @@ r.style.setProperty("--hs",t[2]);r.style.setProperty("--nh",cfg.theme===0?190:21
 r.classList.toggle("calm",!cfg.anim);
 let m=document.querySelector('meta[name=theme-color]');if(m)m.content=shift("#182e4e",t[2],t[3]);
 }
-function openSettings(){buildSettings();$("modal").classList.add("show")}
+// games the engine lost are kept on this device (nothing is sent anywhere); export them from Settings
+function lossList(){try{return JSON.parse(localStorage.getItem("bc-losses")||"[]")}catch(e){return[]}}
+function keepGame(){
+if(tab!==0||base!==0||winner!==0||!over||over.startsWith("Draw")||log.length<4)return;
+let rec="B3 0"+(mySide?" R":"")+"\n"+log.map(fmt).join(" "),a=lossList();
+if(a.some(g=>g.rec===rec))return;
+a.push({d:new Date().toISOString().slice(0,16),lv:cfg.level,ms:cfg.budget,rec});
+try{localStorage.setItem("bc-losses",JSON.stringify(a.slice(-300)))}catch(e){}
+}
+function lossText(){return lossList().map(g=>"# "+g.d+" · level "+g.lv+" · "+g.ms+" ms · engine lost\n"+g.rec).join("\n\n")+"\n"}
+function refreshLosses(){let n=lossList().length;$("lossNote").textContent=n?n+" game"+(n>1?"s":"")+" the engine lost "+(n>1?"are":"is")+" saved on this device. Download the file and bring it to a training session to improve the engine.":"No games saved yet. Every game you win against the engine is saved here automatically, on this device only."}
+function downloadLosses(){
+if(!lossList().length)return;
+let b=new Blob([lossText()],{type:"text/plain"}),u=URL.createObjectURL(b),a=document.createElement("a");
+a.href=u;a.download="barricade-engine-losses-"+new Date().toISOString().slice(0,10)+".txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+async function copyLosses(){try{await navigator.clipboard.writeText(lossText());$("lossNote").textContent="Copied."}catch(e){$("lossNote").textContent="Copy failed. Use Download instead."}}
+function clearLosses(){if(lossList().length&&confirm("Delete all saved games from this device?")){localStorage.removeItem("bc-losses");refreshLosses()}}
+function openSettings(){buildSettings();refreshLosses();$("modal").classList.add("show")}
 function closeSettings(){$("modal").classList.remove("show")}
 function buildSettings(){
 $("themes").innerHTML="";
