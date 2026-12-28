@@ -53,7 +53,7 @@ The engine was used to study the game itself. The details and the scripts to rep
 
 - **Parity decides the pure race.** Solved exactly, the second player wins every odd board (3×3, 5×5, 7×7, 9×9 without walls) and the first player wins every even board. The first player starts a tempo behind on 9×9, so walls are how you flip it.
 - **A wall on move one is never right.** Of 131 legal first moves only the central step keeps you level.
-- **How far behind is too far?** Thousands of engine games from weak openings show how often the player who is behind comes back. See [docs/THRESHOLDS.md](docs/THRESHOLDS.md).
+- **How far behind is too far?** In 2,376 engine games from weak openings, a player about 1.5 steps behind still won half the time against a stronger opponent, but from 1.5 steps on that falls under a fifth, and to about one in ten from 4 steps. Equal-strength engines come back much more often. See [docs/THRESHOLDS.md](docs/THRESHOLDS.md).
 - **The engine is on a plateau.** About a dozen tuning experiments made no measurable difference, and ten times more thinking time is worth only about 67 Elo. The limit is the evaluation, not the search.
 
 ## Tests

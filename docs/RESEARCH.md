@@ -81,3 +81,34 @@ against the solver.
 
 To regenerate: `node tools/mine.js 20 7 data/raw/mined.jsonl 5`, `node tools/endgames.js 5`, then
 `node tools/build_puzzles.js 2500 data/raw/mined*.jsonl data/raw/end*.jsonl`.
+
+
+## 6. How far behind is too far? (`tools/threshold.js`, `tools/thresholds.js`)
+
+2,376 openings were generated in which the player (Blue) plays a random share of weak moves and the engine plays Red. Every position was
+scored by the engine (100 = one step, Blue's view) and then played to the end twice: with equal thinking time, and with the player at 25 ms
+against 250 ms, a clearly weaker player against a stronger one. Full tables are in [THRESHOLDS.md](THRESHOLDS.md).
+
+| Behind by | Equal engines win back | Against a stronger engine |
+|---|---:|---:|
+| 0.2 to 0.8 steps | 76% | 69% |
+| 0.8 to 1.5 steps | 63% | 49% |
+| 1.5 to 2.2 steps | 51% | 17% |
+| 2.2 to 3 steps | 58% | 19% |
+| 3 to 4 steps | 36% | 18% |
+| 4 to 5 steps | 41% | 12% |
+| more than 5 steps | 18% | 8% |
+
+What it says:
+
+* **The practical threshold is about 1.5 steps.** Against a stronger opponent the win-back rate falls from about half at 0.8 to 1.5 steps
+  behind to under a fifth from 1.5 steps on, and to about one in ten from 4 steps.
+* **Equal engines come back far more often.** A perfect-ish player recovers from 2 to 5 steps behind a third to a half of the time. Weak
+  openings are therefore rarely hopeless in theory, but they are against a stronger opponent. This corrects an earlier guess that
+  3 steps behind is almost always lost.
+* **The score includes walls in hand.** A deficit of a few steps in the first moves is often spent walls, not a worse position, which is why
+  early positions (8 plies or fewer) recover more often than later ones at the same score.
+* Caveats: the score is the engine's own depth-6 judgement, thinking time is a crude stand-in for human skill, and each band has a sampling
+  error of about 7 percentage points overall (more in the thinly filled bands).
+
+The coach uses these numbers in its mistake warnings and the Strategy tab shows the same table.

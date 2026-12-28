@@ -413,12 +413,12 @@ $("best").textContent=title;$("reason").textContent=text;$("info").textContent=i
 // ---- mistake coaching ----
 // RECOVERY comes from tools/threshold.js: engine games played out from openings with a weak first player.
 // Rows: [score below this, steps behind, % won back by an equal engine, % won back against a stronger one, games]
-const RECOVERY=[];
+const RECOVERY=[[-500,"more than 5 steps",18,8,454],[-400,"4 to 5 steps",41,12,169],[-300,"3 to 4 steps",36,18,179],[-220,"2.2 to 3 steps",58,19,146],[-150,"1.5 to 2.2 steps",51,17,147],[-80,"0.8 to 1.5 steps",63,49,229],[-20,"0.2 to 0.8 steps",76,69,655]];
 function tierOf(drop){return drop>=450?"Blunder":drop>=250?"Mistake":drop>=120?"Inaccuracy":""}
 function recoverText(score){
 if(score===null||score>-120||!RECOVERY.length)return "";
 let r=RECOVERY.find(x=>score<x[0])||RECOVERY[RECOVERY.length-1];
-return "In my engine test games, positions about "+r[1]+" behind were won back "+r[2]+"% of the time by an equally strong player and "+r[3]+"% against a stronger opponent ("+r[4]+" games).";
+return "In my engine test games, positions "+r[1]+" behind were won back "+r[2]+"% of the time by an equally strong player and "+r[3]+"% against a stronger opponent ("+r[4]+" games).";
 }
 function explainMove(s,a,z){
 let n=[],opp=mySide&&tab===0?"Blue":"Red",d0=E.dist(z,0)-E.dist(s,0),g=E.dist(z,1)-E.dist(s,1);
