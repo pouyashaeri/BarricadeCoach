@@ -6,7 +6,8 @@ const N = +(process.env.N || 60), DEPTH = +(process.env.DEPTH || 3);
 let bad = 0, soft = 0;
 const score = (s, t) => E.think(s, t, 1e9, DEPTH).score;
 for (let k = 0; k < N; k++) {
-  const { s, turn } = randomPosition(4 + (k % 24), 0.2 + (k % 5) * 0.1);
+  const rp = randomPosition(4 + (k % 24), 0.2 + (k % 5) * 0.1), turn = rp.turn;
+  const s = build(rp.s.p, rp.s.n, rp.s.w); // clean history, so repetition rules do not differ between copies
   if (E.moves(s, turn).some(a => E.goal(a, turn))) continue;
   const base = score(s, turn);
   const m = score(mirror(s), turn);
@@ -21,4 +22,4 @@ for (let k = 0; k < N; k++) {
 // differences are expected. Illegal moves are never acceptable, and large asymmetry means a bug.
 const rate = soft / (2 * N);
 console.log((bad ? bad + " illegal choices; " : "") + "symmetry: " + soft + " score differences in " + 2 * N + " comparisons (" + (rate * 100).toFixed(1) + "%)");
-process.exit(bad || rate > 0.1 ? 1 : 0);
+process.exit(bad || soft > 0 ? 1 : 0);

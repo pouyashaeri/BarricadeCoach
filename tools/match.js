@@ -44,10 +44,10 @@ if (isMainThread) {
     return acts;
   }
   function game(P, Q, book) {
-    const eng = [P, Q]; let s = E.fresh(), turn = 0, seen = new Map(), plies = 0;
+    /* A and B may think for different times: MS_A, MS_B */ const eng = [P, Q]; let s = E.fresh(), turn = 0, seen = new Map(), plies = 0;
     for (const a of book) { s = E.play(s, turn, a); turn = 1 - turn; plies++ }
     while (plies < 240) {
-      const r = eng[turn].choose(s, turn, ms, 3);
+      const r = eng[turn].choose(s, turn, (eng[turn] === A ? +(process.env.MS_A || ms) : +(process.env.MS_B || ms)), 3);
       const z = E.play(s, turn, r.a);
       if (typeof z === "string" || (typeof r.a === "number" && !E.moves(s, turn).includes(r.a))) return 1 - turn;
       s = z; plies++;

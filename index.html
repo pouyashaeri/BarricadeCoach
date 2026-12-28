@@ -301,7 +301,7 @@ textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(cal
 <script>
 const IC=(n,c='')=>'<svg class="ic '+c+'"><use href="#i-'+n+'"/></svg>',AR=IC('arrow','r'),E=engine(),$=a=>document.getElementById(a),B=$("board"),L="ABCDEFGHI",X=p=>40+40*E.x(p),Y=p=>360-40*E.y(p);
 const fmt=a=>typeof a==="number"?E.name(a):a,code=a=>a.length===2?E.id(a):a,colors=["#69acff","#ff7581"],rand=a=>a[Math.floor(Math.random()*a.length)];
-let S,turn=0,base=0,log=[],keys=[],stack=[],saved=null,tab=0,busy=false,over="",mode="M",preview=null,proposed=null,err="",drag=null,highlight=null,best=null,paths=false,job=0,worker=null,timer,pending=false,review="",notice="",puzzle,original,hints=0,attempts=0,xp=0,solved=0,streak=0,previous=-1,step=0,line=[],chapter=0,branch=0,auto=false,autoTimer;
+let S,turn=0,base=0,log=[],keys=[],stack=[],saved=null,tab=0,busy=false,over="",mode="M",preview=null,proposed=null,err="",drag=null,highlight=null,best=null,bestScore=null,bestOutcome=null,judge=null,paths=false,job=0,worker=null,timer,pending=false,review="",notice="",puzzle,original,hints=0,attempts=0,xp=0,solved=0,streak=0,previous=-1,step=0,line=[],chapter=0,branch=0,auto=false,autoTimer;
 function valid(s,i,a){
 if(typeof a==="number"&&!E.moves(s,i).includes(a))return "Illegal pawn move";
 return E.play(s,i,a);
@@ -355,6 +355,14 @@ if(tab!==0||over||turn)return;
 best=null;if(tipOn)teacher("Studying the position…","One moment while I look for your best move.");say("Analyzing…","You can play while the coach evaluates your position.","",review);
 search(0,r=>{
 best=r.a;if(best===null)return;
+bestScore=typeof r.score==="number"?r.score:null;bestOutcome=r.outcome===undefined?null:r.outcome;
+if(judge&&tab===0){
+let drop=judge.score!==null&&bestScore!==null?judge.score-bestScore:0;
+if(judge.outcome===1&&bestOutcome===-1)review+=" Warning: that move threw away a forced win.";
+else if(drop>=200)review+=" Warning: that move gave up about "+Math.round(drop/100)+" steps of advantage.";
+if(bestScore!==null&&bestScore<=-300&&log.length<=14)review+=" This early position is already very hard against this engine: look for walls that cost Red steps without slowing you.";
+}
+judge=null;
 let z=E.play(S,0,best),d=E.dist(z,0)-E.dist(S,0),g=E.dist(z,1)-E.dist(S,1);
 let why=typeof best==="number"?(E.goal(best,0)?"Win immediately by reaching rank 9.":d<0?"Reduce your route by "+(-d)+" steps while preserving your walls.":"Reposition for the next encounter."):"Red +"+g+" steps. Blue +"+d+" steps. Net gain after spending a turn is "+(g-d-1)+".";
 if(r.outcome!==undefined)why=["Red can force a win","Draw with best play","Blue can force a win"][r.outcome+1]+(r.plies?" in "+r.plies+" individual moves.":".");
@@ -398,7 +406,7 @@ if(finished)throw Error("Moves after victory");
 z=valid(z,t,a);if(typeof z==="string")throw Error(z);
 finished=E.goal(z.p[t],t);t=1-t;
 }
-cancelSearch();stopAuto();tab=0;saved=null;layout();
+judge=null;cancelSearch();stopAuto();tab=0;saved=null;layout();
 S=initial(b);turn=+(b===7);base=b;log=[];stack=[];review="";over="";busy=false;paths=false;keys=[posKey(S,turn)];
 if(b)$("level").selectedIndex=3;
 for(let a of actions)advance(a);
@@ -439,11 +447,12 @@ let z=valid(S,0,a);
 if(typeof z==="string"){notice=z;draw();return}
 if(tab===1){puzzleMove(a,z);return}
 if(tab===2){lessonMove(a,z);return}
-let old=best;advance(a);
+let old=best;judge=old!==null&&old!==a?{score:bestScore,outcome:bestOutcome}:null;advance(a);
 review="You played "+fmt(a)+"."+(old===a?" Coach’s first choice.":old!==null?" Coach preferred "+fmt(old)+".":"");
 run();
 }
 function undo(){
+judge=null;
 if(preview){clearMode();return}
 if(tab===1){S=original;over="";log=[];clear();$("fill").style.width="0%";say("Try again","Find a move that satisfies the objective.");draw();return}
 if(tab===2){

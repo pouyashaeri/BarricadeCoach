@@ -26,6 +26,15 @@ The old search was slow and picked moves by gut feel, so I rewrote it. It now lo
 
 It is a strong engine, not a solved one. Nobody can prove a Quoridor AI is unbeatable, the game is too big. What I can say is that in matches at equal thinking time it beat my first version 52 games to 8.
 
+## Puzzles
+
+The Puzzles tab has thousands of positions in seven levels. Levels 1 to 4 are the hand-written lessons and your own games. Levels 5 to 7
+are generated: master tactics found by the engine, endgames with no walls left that are solved exactly (so every accepted answer is proven),
+and forced wins. See [docs/RESEARCH.md](docs/RESEARCH.md) for how they are made and what the experiments found.
+
+The coach also watches your moves in Play mode. If a move gives up a lot of ground, or an early position is already very hard against the
+engine, it tells you.
+
 ## Tests
 
 ```
