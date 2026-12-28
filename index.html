@@ -11,13 +11,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--hs:0;--ss:1;color-scheme:dark;--blue:hsl(calc(213 + var(--hs)) calc(100.0% * var(--ss)) 73.5%);--green:#69e6b4;--gold:#ffda8e;--red:#ff8792;--muted:hsl(calc(213 + var(--hs)) calc(28.7% * var(--ss)) 66.5%)}
 html{background:hsl(calc(218 + var(--hs)) calc(42.1% * var(--ss)) 7.5%)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:hsl(calc(217 + var(--hs)) calc(42.9% * var(--ss)) 9.6%);z-index:200;pointer-events:none}
-body{margin:0;background:radial-gradient(ellipse at top,hsl(calc(214 + var(--hs)) calc(45.7% * var(--ss)) 18.0%),hsl(calc(218 + var(--hs)) calc(42.1% * var(--ss)) 7.5%) 65%) fixed hsl(calc(218 + var(--hs)) calc(42.1% * var(--ss)) 7.5%);color:hsl(calc(220 + var(--hs)) calc(100.0% * var(--ss)) 96.5%);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at top,hsl(calc(214 + var(--hs)) calc(45.7% * var(--ss)) 18.0%),hsl(calc(218 + var(--hs)) calc(42.1% * var(--ss)) 7.5%) 65%) fixed hsl(calc(218 + var(--hs)) calc(42.1% * var(--ss)) 7.5%);color:hsl(calc(220 + var(--hs)) calc(100.0% * var(--ss)) 96.5%);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
 main{max-width:550px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
 .row,header,.player{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px}
@@ -27,7 +29,7 @@ h1{font-size:17px;letter-spacing:-.6px;margin:0;position:relative;top:0}
 .brand small{display:block;position:relative;top:-2px}
 h1 span{color:var(--blue)}
 small{font-size:10px;color:var(--muted)}
-button,select,textarea{font:600 12px system-ui;background:hsl(calc(216 + var(--hs)) calc(37.2% * var(--ss)) 16.9%);color:hsl(calc(217 + var(--hs)) calc(100.0% * var(--ss)) 94.9%);border:1px solid hsl(calc(216 + var(--hs)) calc(30.2% * var(--ss)) 29.2%);border-radius:4px;padding:7px 8px;cursor:pointer;touch-action:manipulation}
+button,select,textarea{font:600 12px Inter,system-ui,sans-serif;background:hsl(calc(216 + var(--hs)) calc(37.2% * var(--ss)) 16.9%);color:hsl(calc(217 + var(--hs)) calc(100.0% * var(--ss)) 94.9%);border:1px solid hsl(calc(216 + var(--hs)) calc(30.2% * var(--ss)) 29.2%);border-radius:4px;padding:7px 8px;cursor:pointer;touch-action:manipulation}
 button:active{background:hsl(calc(215 + var(--hs)) calc(42.4% * var(--ss)) 34.7%)}
 button:disabled{opacity:.35;cursor:default}
 button{transition:transform .25s ease,box-shadow .35s ease,filter .35s ease,background-color .18s ease,border-color .18s ease}
@@ -68,14 +70,14 @@ select{font-size:11px;padding:6px 6px;max-width:100%}
 .ddlist button{display:block;width:100%;text-align:left;background:transparent;border:none;border-radius:3px;padding:8px 10px;font-size:12px;white-space:normal;transition:background-color .15s,color .15s,padding-left .15s}
 .ddlist button:hover{background:hsl(calc(217 + var(--hs)) calc(41.7% * var(--ss)) 28.2%);color:#fff;padding-left:14px}
 .ddlist button.sel{background:hsl(calc(214 + var(--hs)) calc(52.9% * var(--ss)) 30.0%);color:#fff}
-.ddlist button.sel::before{content:"✓ ";color:var(--green)}
+.ddlist button.sel::before{content:"";display:inline-block;width:5px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);margin:0 9px 2px 2px}
 .actions{display:flex;align-items:center;gap:5px}
 .brand{min-width:0}
 h1{white-space:nowrap}
 #gearBtn{padding:6px 9px;font-size:16px;line-height:1.1}
 #tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
 #tipBtn.on{background:#5a4513;border-color:#e8c36a;color:#fff3c4;box-shadow:0 0 14px #e8c36a88,inset 0 0 8px #ffdc8a55}
-#infoBtn{background:hsl(calc(217 + var(--hs)) calc(39.1% * var(--ss)) 18.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 82.2%);width:32px;height:32px;padding:0;border-radius:50%;font:italic 700 16px Georgia,serif}
+#infoBtn{background:hsl(calc(217 + var(--hs)) calc(39.1% * var(--ss)) 18.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 82.2%);width:32px;height:32px;padding:0;border-radius:50%;font:italic 700 16px Inter,sans-serif}
 #new{white-space:nowrap;background:hsl(calc(215 + var(--hs)) calc(61.7% * var(--ss)) 41.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:white;padding:7px 10px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:hsl(calc(216 + var(--hs)) calc(38.5% * var(--ss)) 10.2%);border:1px solid hsl(calc(215 + var(--hs)) calc(30.5% * var(--ss)) 23.1%);padding:3px;border-radius:4px;gap:3px;margin:8px 0 7px}
 .tabs{position:relative;overflow:hidden}
@@ -100,7 +102,7 @@ input{accent-color:hsl(calc(217 + var(--hs)) calc(100.0% * var(--ss)) 69.8%);wid
 .red{background:linear-gradient(145deg,#ffafa7,#d4334c)}
 .blue{background:linear-gradient(145deg,#acdaff,#2465cf)}
 .player b{font-size:13px}
-.pos{font:10px monospace;color:hsl(calc(215 + var(--hs)) calc(44.0% * var(--ss)) 80.4%);padding:2px 4px;background:#ffffff0d;border-radius:3px}
+.pos{font:10px Inter,sans-serif;font-variant-numeric:tabular-nums;color:hsl(calc(215 + var(--hs)) calc(44.0% * var(--ss)) 80.4%);padding:2px 4px;background:#ffffff0d;border-radius:3px}
 .stock{display:flex;align-items:center;gap:3px;margin-top:3px}
 .stock i{width:5px;height:9px;display:block;border-radius:2px}
 .distance{margin-left:auto;text-align:right}
@@ -134,9 +136,9 @@ p,#reason,#feedback{font-size:12px;line-height:1.45;color:hsl(calc(215 + var(--h
 details,.rule{background:hsl(calc(215 + var(--hs)) calc(34.4% * var(--ss)) 12.5%);border:1px solid hsl(calc(216 + var(--hs)) calc(30.1% * var(--ss)) 24.1%);border-radius:4px;padding:8px 11px;margin-top:6px;font-size:12px;line-height:1.45;color:hsl(calc(213 + var(--hs)) calc(40.8% * var(--ss)) 80.8%)}
 summary{color:hsl(calc(217 + var(--hs)) calc(77.3% * var(--ss)) 91.4%);font-weight:650;cursor:pointer}
 details button,.rule button{width:100%;margin-top:5px}
-#history{font:12px monospace;max-height:160px;overflow:auto;margin-top:6px}
+#history{font:12px Inter,sans-serif;font-variant-numeric:tabular-nums;max-height:160px;overflow:auto;margin-top:6px}
 .historyrow{display:grid;grid-template-columns:34px 1fr 1fr;padding:4px 0;border-top:1px solid hsl(calc(216 + var(--hs)) calc(27.3% * var(--ss)) 23.7%)}
-textarea{width:100%;margin-top:8px;font:12px monospace;background:hsl(calc(217 + var(--hs)) calc(36.0% * var(--ss)) 9.8%);resize:vertical}
+textarea{width:100%;margin-top:8px;font:12px Inter,sans-serif;background:hsl(calc(217 + var(--hs)) calc(36.0% * var(--ss)) 9.8%);resize:vertical}
 #ghost{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%);border-radius:4px;background:hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 73.1%)}
 #training select{width:100%;margin-bottom:5px}
 #filterRow{margin-bottom:5px}
@@ -189,35 +191,57 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:hsl(calc(217 +
 .switch.on{background:#2f8a64;border-color:#69e6b4}
 .switch.on::after{transform:translateX(20px);background:#fff}
 @media (max-width:380px){#themes{grid-template-columns:1fr}}
+.ic{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}
+.ic.r{margin-right:0;margin-left:.4em}
+.ic.f{fill:currentColor}
+.ic.only{margin:0;width:1.35em;height:1.35em}
+.g{display:inline-block;background:currentColor;vertical-align:middle}
+.g.dot{width:9px;height:9px;border-radius:50%}.g.gh{width:24px;height:3px;border-radius:2px}.g.gv{width:3px;height:17px;border-radius:2px}
+.controls b{display:flex;align-items:center;justify-content:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="modal" onclick="if(event.target===this)closeSettings()"><div id="sheet" role="dialog" aria-label="Settings">
-<div class="sheethead"><h3>⚙ Settings</h3><button onclick="closeSettings()" aria-label="Close">×</button></div>
+<div class="sheethead"><h3><svg class="ic"><use href="#i-gear"/></svg>Settings</h3><button onclick="closeSettings()" aria-label="Close">×</button></div>
 <div class="sethead">THEME</div><div id="themes"></div>
 <div class="sethead">GAME</div>
-<div class="setrow"><span>Default difficulty</span><select id="setLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>♛ Unbeatable</option></select></div>
+<div class="setrow"><span>Default difficulty</span><select id="setLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Unbeatable</option></select></div>
 <div class="setrow"><span>Default thinking time</span><select id="setBudget"><option value="500">Fast</option><option value="3000">3 sec</option><option value="6000">6 sec</option><option value="15000">15 sec</option></select></div>
 <div class="sethead">LOOK &amp; FEEL</div>
 <div class="setrow"><span>Animations</span><button class="switch" id="setAnim" role="switch" aria-label="Animations"></button></div>
 </div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M18.6 5.4l-2 2M7.4 16.6l-2 2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2zM12 6.5v14"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M6 17c0-6 12-2 12-9"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="6" r="1.8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
 <main>
 <div class="master" id="master"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" style="fill:hsl(calc(218 + var(--hs)) calc(34% * var(--ss)) 25%)"/><path d="M6 64Q9 45 32 43Q55 45 58 64Z" fill="#8c2f39"/><path d="M23 45L32 57L41 45" fill="none" stroke="#e8c36a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="30" rx="12" ry="14" fill="#f0c9a2"/><path d="M19.5 33Q21 57 32 59Q43 57 44.5 33Q39 44 32 44Q25 44 19.5 33Z" fill="#f6f6f6" stroke="#cfcfcf" stroke-width=".8"/><path d="M24.5 37Q29 33.5 32 37Q35 33.5 39.5 37Q35 40.5 32 38.2Q29 40.5 24.5 37Z" fill="#fff" stroke="#d8d8d8" stroke-width=".6"/><path d="M22.5 24L29 25.2M41.5 24L35 25.2" stroke="#eee" stroke-width="2.4" stroke-linecap="round"/><path d="M25 28.6q2-1.6 4 0M35 28.6q2-1.6 4 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M19 22Q32 6 45 22Q32 16.5 19 22Z" fill="#1b1b21"/><ellipse cx="32" cy="9.5" rx="4.2" ry="3.6" fill="#1b1b21"/><path d="M27 11.5L37 9" stroke="#e8c36a" stroke-width="1.4" stroke-linecap="round"/></svg><div><b>GRANDMASTER LIN</b><div id="mtitle"></div><div id="mbody"></div></div><button id="mclose" aria-label="Dismiss" title="Dismiss">×</button></div>
 <header>
 <div class="brand"><div class="logo"><img src="icons/icon-192.png" alt="Barricade Coach" width="32" height="32"></div><div><h1>Barricade <span>Coach</span></h1><small>PLAY & ACADEMY</small></div></div>
-<div class="actions"><button id="infoBtn" onclick="showInfo()" aria-label="About this puzzle" title="About this puzzle" hidden>i</button><button id="gearBtn" onclick="openSettings()" aria-label="Settings" title="Settings">⚙</button><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip">💡</button><button id="new" onclick="newGame()">＋ New Game</button></div>
+<div class="actions"><button id="infoBtn" onclick="showInfo()" aria-label="About this puzzle" title="About this puzzle" hidden>i</button><button id="gearBtn" onclick="openSettings()" aria-label="Settings" title="Settings"><svg class="ic only"><use href="#i-gear"/></svg></button><button id="tipBtn" onclick="tip()" aria-label="Show the coach tip" title="Coach tip"><svg class="ic only"><use href="#i-bulb"/></svg></button><button id="new" onclick="newGame()"><svg class="ic"><use href="#i-plus"/></svg>New Game</button></div>
 </header>
 <div class="tabs">
 <i id="glider"></i>
-<button id="tab0" class="active" onclick="switchTab(0)">▶ Play</button>
-<button id="tab1" onclick="switchTab(1)">◈ Puzzles</button>
-<button id="tab2" onclick="switchTab(2)">♟ Lessons</button>
-<button id="tab3" onclick="switchTab(3)">☷ Strategy</button>
+<button id="tab0" class="active" onclick="switchTab(0)"><svg class="ic f"><use href="#i-play"/></svg>Play</button>
+<button id="tab1" onclick="switchTab(1)"><svg class="ic"><use href="#i-puzzle"/></svg>Puzzles</button>
+<button id="tab2" onclick="switchTab(2)"><svg class="ic"><use href="#i-book"/></svg>Lessons</button>
+<button id="tab3" onclick="switchTab(3)"><svg class="ic"><use href="#i-grid"/></svg>Strategy</button>
 </div>
 <div id="arena">
 <div class="row settings" id="settings">
-<select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option selected>♛ Unbeatable</option></select>
+<select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option selected>Unbeatable</option></select>
 <select id="budget"><option value="500">Fast</option><option value="3000" selected>3 sec</option><option value="6000">6 sec</option><option value="15000">15 sec</option></select>
 </div>
 <div id="training" hidden>
@@ -236,21 +260,21 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:hsl(calc(217 +
 <div class="player active" id="blue"><div class="avatar blue">↑</div><div><b>Pouya · You</b> <span class="pos" id="bp"></span><div class="stock" id="bs"></div></div><div class="distance"><strong id="bd"></strong><small>steps to goal</small></div></div>
 <div id="status" aria-live="polite"></div>
 <div class="controls">
-<button id="M" class="active" onclick="clearMode()"><b>●</b>Move</button>
-<button id="H" class="drag"><b>━━</b>Horizontal</button>
-<button id="V" class="drag"><b>┃</b>Vertical</button>
+<button id="M" class="active" onclick="clearMode()"><b><i class="g dot"></i></b>Move</button>
+<button id="H" class="drag"><b><i class="g gh"></i></b>Horizontal</button>
+<button id="V" class="drag"><b><i class="g gv"></i></b>Vertical</button>
 </div>
 <button id="confirm" hidden onclick="act(preview)">Confirm wall</button>
 <div class="help">Drag a wall onto the board · Green is legal · Red is forbidden</div>
-<div class="tools"><button id="undo" onclick="undo()">↶ Undo</button><button id="hint" onclick="hint()">✧ Play best move</button><button id="pathButton" onclick="paths=!paths;draw()">⌁ Paths</button></div>
-<div class="row" id="lessonButtons" hidden><button onclick="lesson(true)">↻ Restart lesson</button><button id="auto" onclick="demonstrate()">▶ Demonstrate</button></div>
+<div class="tools"><button id="undo" onclick="undo()"><svg class="ic"><use href="#i-undo"/></svg>Undo</button><button id="hint" onclick="hint()"><svg class="ic"><use href="#i-spark"/></svg>Play best move</button><button id="pathButton" onclick="paths=!paths;draw()"><svg class="ic"><use href="#i-route"/></svg>Paths</button></div>
+<div class="row" id="lessonButtons" hidden><button onclick="lesson(true)"><svg class="ic"><use href="#i-retry"/></svg>Restart lesson</button><button id="auto" onclick="demonstrate()"><svg class="ic f"><use href="#i-play"/></svg>Demonstrate</button></div>
 <section class="panel" id="advice">
 <div class="row"><span class="kicker" id="coachLabel">TACTICAL COACH</span><small id="clock"></small></div>
 <div id="best"></div><div id="reason"></div>
 <div id="progress" hidden><i></i></div>
 <div id="info"></div><div id="feedback"></div>
 </section>
-<button id="continue" hidden onclick="nextTraining()">Next puzzle →</button>
+<button id="continue" hidden onclick="nextTraining()">Next puzzle <svg class="ic r"><use href="#i-arrow"/></svg></button>
 <div class="metrics"><div><b id="stat1">0</b><small id="label1">Your moves</small></div><div><b id="stat2">0</b><small id="label2">Route advantage</small></div><div><b id="stat3">0</b><small id="label3">Wall advantage</small></div></div>
 <details id="replays"><summary>Replay your previous games</summary><button onclick="newGame(7)">Turn 7 · Test the HH5 defense</button><button onclick="newGame(29)">Turn 29 · Test the old movement loop</button><p>These positions are reconstructed from your screenshots. The opponent calculates its own responses.</p></details>
 <details><summary>Move history & game record</summary><div id="history"></div><div id="recordTools"><textarea id="record" rows="3" spellcheck="false"></textarea><div class="row"><button onclick="copyGame()">Copy game</button><button onclick="loadGame()">Load game</button></div><small id="message"></small></div></details>
@@ -262,7 +286,7 @@ textarea{width:100%;margin-top:8px;font:12px monospace;background:hsl(calc(217 +
 <div id="ghost" hidden></div>
 <script src="engine.js"></script>
 <script>
-const E=engine(),$=a=>document.getElementById(a),B=$("board"),L="ABCDEFGHI",X=p=>40+40*E.x(p),Y=p=>360-40*E.y(p);
+const IC=(n,c='')=>'<svg class="ic '+c+'"><use href="#i-'+n+'"/></svg>',AR=IC('arrow','r'),E=engine(),$=a=>document.getElementById(a),B=$("board"),L="ABCDEFGHI",X=p=>40+40*E.x(p),Y=p=>360-40*E.y(p);
 const fmt=a=>typeof a==="number"?E.name(a):a,code=a=>a.length===2?E.id(a):a,colors=["#69acff","#ff7581"],rand=a=>a[Math.floor(Math.random()*a.length)];
 let S,turn=0,base=0,log=[],keys=[],stack=[],saved=null,tab=0,busy=false,over="",mode="M",preview=null,proposed=null,err="",drag=null,highlight=null,best=null,paths=false,job=0,worker=null,timer,pending=false,review="",notice="",puzzle,original,hints=0,attempts=0,xp=0,solved=0,streak=0,previous=-1,step=0,line=[],chapter=0,branch=0,auto=false,autoTimer;
 function valid(s,i,a){
@@ -349,7 +373,7 @@ say("Red is thinking…","Checking available walls, shortest routes and tactical
 search(1,r=>{
 if(r.a===null){busy=false;notice="No response found";draw();return}
 let d=E.dist(S,1);advance(r.a);
-review+=" Red played "+fmt(r.a)+" ("+d+" → "+E.dist(S,1)+" steps).";
+review+=" Red played "+fmt(r.a)+" ("+d+" to "+E.dist(S,1)+" steps).";
 if(base===7&&log.length===1&&r.a==="HH5")review="Red protected its corridor with HH5. Your old HA5 combination would now trap both players.";
 run();
 });
@@ -393,8 +417,8 @@ $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
 $("redName").textContent=tab===0?"Red · AI":"Red · Opponent";
 $("coachLabel").textContent=tab===0?"TACTICAL COACH":tab===1?"PUZZLE COACH":"LESSON COACH";
-$("hint").textContent=tab===0?"✧ Play best move":"✧ Hint";
-$("undo").textContent=tab===1?"↻ Retry":"↶ Undo";
+$("hint").innerHTML=IC("spark")+(tab===0?"Play best move":"Hint");
+$("undo").innerHTML=tab===1?IC("retry")+"Retry":IC("undo")+"Undo";
 }
 function act(a){
 if(busy||over||a==null)return;
@@ -457,7 +481,7 @@ stopAuto();let f=+$("filter").value,pool=puzzles.map((p,i)=>i).filter(i=>!f||puz
 if(pool.length>1)pool=pool.filter(i=>i!==previous);
 let k=typeof force==="number"?force:rand(pool);
 previous=k;puzzle=puzzles[k];S=puzzle[2]();original=S;turn=0;over="";busy=false;log=[];hints=0;attempts=0;paths=false;clear();
-$("trainingLabel").textContent="RANDOM PUZZLE";$("tag").textContent="Level "+puzzle[0];$("title").textContent=puzzle[1];$("question").textContent=puzzle[3];$("fill").style.width="0%";$("continue").textContent="Skip puzzle →";
+$("trainingLabel").textContent="RANDOM PUZZLE";$("tag").textContent="Level "+puzzle[0];$("title").textContent=puzzle[1];$("question").textContent=puzzle[3];$("fill").style.width="0%";$("continue").innerHTML="Skip puzzle "+AR;
 say("Your challenge","Play a move on the board. Use Hint for a clue or tap it twice to reveal a solution.");
 $("nextTop").classList.remove("pulse");$("master").classList.remove("show");
 draw();
@@ -474,8 +498,8 @@ clear();draw();return;
 }
 let answers=solutions().map(fmt),points=hints>=2?0:hints===1?5*puzzle[0]:attempts===1?15*puzzle[0]:8*puzzle[0];
 xp+=points;solved++;streak=attempts===1&&!hints?streak+1:0;
-S=z;log=[a];over="✓ Puzzle solved";clear();
-$("fill").style.width="100%";$("continue").textContent="Next random puzzle →";
+S=z;log=[a];over="Puzzle solved";clear();
+$("fill").style.width="100%";$("continue").innerHTML="Next random puzzle "+AR;
 say("Correct! +"+points+" XP",puzzle[6],answers.length<8?"Accepted moves · "+answers.join(", "):"");
 draw();
 }
@@ -520,7 +544,7 @@ $("tag").textContent=over?"Victory":"Turn "+(step+1)+" / "+Math.ceil(line.length
 $("title").textContent=$("chapter").selectedOptions[0].textContent;
 $("question").textContent=over?"You completed this example. Try the alternative opponent response.":explanation();
 $("fill").style.width=100*step/Math.ceil(line.length/2)+"%";
-$("continue").textContent=over?(branch?"Next chapter →":"Alternative response →"):"Show and play this move →";
+$("continue").innerHTML=over?(branch?"Next chapter "+AR:"Alternative response "+AR):"Show and play this move "+AR;
 
 }
 function lessonMove(a,z){
@@ -533,14 +557,14 @@ S=z;log.push(a);
 if(red){S=valid(S,1,code(red));log.push(code(red))}
 step++;hints=0;clear();
 if(E.goal(S.p[0],0)){
-over="✓ Guided victory";stopAuto();say("Victory on turn "+step,"You completed the winning sequence. Try the other opponent response.");
-}else say("✓ "+required+" played","Red answered "+red+"."+(typeof a==="string"?" Your wall added "+d+" steps to Red.":""),"",auto?why:"");
+over="Guided victory";stopAuto();say("Victory on turn "+step,"You completed the winning sequence. Try the other opponent response.");
+}else say(required+" played","Red answered "+red+"."+(typeof a==="string"?" Your wall added "+d+" steps to Red.":""),"",auto?why:"");
 lessonUI();draw();
 }
-function stopAuto(){auto=false;clearTimeout(autoTimer);$("auto").textContent="▶ Demonstrate"}
+function stopAuto(){auto=false;clearTimeout(autoTimer);$("auto").innerHTML=IC("play","f")+"Demonstrate"}
 function demonstrate(){
 if(auto){stopAuto();draw();return}
-if(over)lesson(true);auto=true;$("auto").textContent="Ⅱ Pause";
+if(over)lesson(true);auto=true;$("auto").innerHTML=IC("pause")+"Pause";
 function tick(){
 if(!auto||over||tab!==2)return;
 let a=code(line[step*2]);highlight=a;
@@ -606,7 +630,7 @@ let rules=[
 ["Maze construction","Red has entered a narrow corridor.","Close the shorter opening while leaving a longer legal escape.",9],
 ["Necessary retreats","A new wall changes your route.","Recalculate the shortest path, even if it initially goes backward.",11]
 ];
-$("school").innerHTML='<div class="panel"><span class="kicker">STRATEGY SCHOOL</span><h2>Recognize the pattern</h2><p>Before every move, check immediate wins, jump timing, remaining walls and the strongest opposing response.</p><p style="color:#ffda8e">Wall value = extra Red steps − extra Blue steps − 1.</p><p>This is a quick estimate. Future combinations and defensive walls can justify a negative immediate value.</p></div>'+rules.map((r,k)=>'<div class="rule"><h3>'+(k+1)+'. '+r[0]+'</h3><p style="color:#ffacb4"><b>IF</b> '+r[1]+'</p><p style="color:#79e8bd"><b>THEN</b> '+r[2]+'</p><button onclick="practice('+r[3]+')">Practice this pattern →</button></div>').join("");
+$("school").innerHTML='<div class="panel"><span class="kicker">STRATEGY SCHOOL</span><h2>Recognize the pattern</h2><p>Before every move, check immediate wins, jump timing, remaining walls and the strongest opposing response.</p><p style="color:#ffda8e">Wall value = extra Red steps − extra Blue steps − 1.</p><p>This is a quick estimate. Future combinations and defensive walls can justify a negative immediate value.</p></div>'+rules.map((r,k)=>'<div class="rule"><h3>'+(k+1)+'. '+r[0]+'</h3><p style="color:#ffacb4"><b>IF</b> '+r[1]+'</p><p style="color:#79e8bd"><b>THEN</b> '+r[2]+'</p><button onclick="practice('+r[3]+')">Practice this pattern '+AR+'</button></div>').join("");
 }
 function practice(k){switchTab(1);$("filter").value="0";randomPuzzle(k);window.scrollTo(0,0)}
 function point(e){let p=B.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(B.getScreenCTM().inverse())}
@@ -677,7 +701,7 @@ function wall(w,c){let a=E.id(w.slice(1)),h=w[0]==="H";rect(X(a)+20,Y(a)-20,h?77
 for(let w of S.w)wall(w,w===log[log.length-1]?"#ffacb2":"#d5e1ee");
 if(preview){
 let p=E.id(preview.slice(1)),c=err?"#ff4761":highlight===preview?"#ffda82":"#4aefab";
-wall(preview,c);dot(X(p)+20,Y(p)-20,9,c);txt(X(p)+20,Y(p)-16,err?"×":"✓","#10202b");
+wall(preview,c);dot(X(p)+20,Y(p)-20,9,c);if(err)txt(X(p)+20,Y(p)-16,"×","#10202b");else s+='<path d="M'+(X(p)+16.5)+' '+(Y(p)-20)+'l2.6 2.8 4.6-5.6" fill="none" stroke="#10202b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 if(!busy&&!over&&mode==="M")for(let p of E.moves(S,0)){
 let gold=highlight===p;
@@ -688,7 +712,7 @@ dot(X(p),Y(p)+2,14,"#0d121a88");dot(X(p),Y(p),13,"url(#orb"+i+")");txt(X(p),Y(p)
 if(!over&&turn===i)s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="15.5" fill="none" stroke="'+colors[i]+'" stroke-width="1.5"/>';
 });
 B.innerHTML=T(s);
-$("status").textContent=over||(busy?"Red is thinking…":notice||err||(preview?"✓ "+preview+" · "+(drag?"Release to place":"Tap again to confirm"):mode==="M"?"Your turn · Blue moves upward":"Choose a wall intersection"));
+$("status").textContent=over||(busy?"Red is thinking…":notice||err||(preview?preview+" · "+(drag?"Release to place":"Tap again to confirm"):mode==="M"?"Your turn · Blue moves upward":"Choose a wall intersection"));
 $("status").style.color=notice||err?"#ff8994":preview||over?"#75e9b8":busy?"#ff969d":"#a9cbff";
 $("confirm").hidden=!proposed||!!drag||auto;
 for(let o of ["M","H","V"]){$(o).classList.toggle("active",mode===o);$(o).disabled=busy||!!over||auto||(o!=="M"&&!S.n[0])}
