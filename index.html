@@ -82,7 +82,9 @@ h1{white-space:nowrap}
 #gearBtn{padding:6px 9px;font-size:16px;line-height:1.1}
 #tipBtn{background:#322b1e;border-color:#5e4e2e;color:#fbd68d;padding:6px 10px;font-size:16px;line-height:1.1}
 #tipBtn.on{background:#5a4513;border-color:#e8c36a;color:#fff3c4;box-shadow:0 0 14px #e8c36a88,inset 0 0 8px #ffdc8a55}
-#infoBtn{background:hsl(calc(217 + var(--hs)) calc(39.1% * var(--ss)) 18.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 82.2%);width:32px;height:32px;padding:0;border-radius:50%;font:italic 700 16px Inter,sans-serif}
+#infoBtn{background:hsl(calc(217 + var(--hs)) calc(39.1% * var(--ss)) 18.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:hsl(calc(215 + var(--hs)) calc(100.0% * var(--ss)) 82.2%);width:36px;height:36px;padding:0 3px 0 0;border-radius:50%;font:italic 700 17px Inter,sans-serif;display:grid;place-items:center;line-height:1}
+.actions button{height:36px;display:inline-flex;align-items:center;justify-content:center}
+#infoBtn{display:grid}
 #new{white-space:nowrap;background:hsl(calc(215 + var(--hs)) calc(61.7% * var(--ss)) 41.0%);border-color:hsl(calc(216 + var(--hs)) calc(69.5% * var(--ss)) 58.8%);color:white;padding:7px 10px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:hsl(calc(216 + var(--hs)) calc(38.5% * var(--ss)) 10.2%);border:1px solid hsl(calc(215 + var(--hs)) calc(30.5% * var(--ss)) 23.1%);padding:3px;border-radius:4px;gap:3px;margin:8px 0 7px}
 .tabs{position:relative;overflow:hidden}
@@ -421,7 +423,7 @@ function layout(){
 for(let k=0;k<4;k++)$("tab"+k).classList.toggle("active",k===tab);
 let gl=$("glider");if(gl.style.getPropertyValue("--i")!==String(tab)){gl.style.setProperty("--i",tab)}
 $("arena").hidden=tab===3;$("school").hidden=tab!==3;
-$("settings").hidden=tab!==0;$("infoBtn").hidden=tab!==1&&tab!==2;$("new").hidden=tab===1||tab===2;$("training").hidden=tab===0;
+$("settings").hidden=tab!==0;$("tipBtn").hidden=tab===3;$("infoBtn").hidden=tab!==1&&tab!==2;$("new").hidden=tab===1||tab===2;$("training").hidden=tab===0;
 $("filterRow").hidden=tab!==1;$("trainPanel").hidden=tab===1||tab===2;$("advice").hidden=tab===1||tab===2;$("lessonSelect").hidden=tab!==2;
 $("lessonButtons").hidden=tab!==2;$("continue").hidden=tab===0;
 $("replays").hidden=tab!==0;$("recordTools").hidden=tab!==0;
