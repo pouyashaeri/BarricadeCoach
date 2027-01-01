@@ -16,6 +16,11 @@
 | quiet wall candidates (walls extending an existing wall line, 2 / 4 added per node) | +35 (80 pairs), -15 (150 pairs) / -19 (150 pairs) | noise; pooled about 0 |
 | cap on spare walls counted in the evaluation (3 / 4 / 5 / 6) | -213 / -213 / -57 / -23 (150 pairs each) | worse at 3 to 5, noise at 6; a flat cap is not the fix |
 | 10x more thinking time (1 s vs 100 ms) | about +67 | modest gain |
+| wall candidates from routes up to 3 steps longer ("plans"), all / only near existing walls | -73 / -89 (120 pairs) | worse: more candidates cost depth; also worse on the loss positions |
+| eight tuning combinations (late-move reduction, tempo, endgame bonus, wall-use) | -71 to +10 (200 pairs) | noise or worse |
+| 1/distance evaluation term (300 / 750 / 1200) | +32 / +22 / +31 | no gain beyond the speedup |
+| exact pawn-race solver when no walls remain | +39 | no gain beyond the speedup |
+| **faster search: one combined neighbour/blocked array, unrolled BFS** (1.7x nodes per second, identical moves) | **+45** (200 pairs, 100 ms), +26 (40 pairs, 1 s) | kept |
 
 ## Findings
 

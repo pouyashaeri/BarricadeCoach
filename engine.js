@@ -58,15 +58,16 @@ for(let k of q)for(let j of rev[k])if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[
 return cache={g,v,d};
 }
 /* ---------- fast search core (typed arrays, make/unmake) ---------- */
-const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1,wallCap:0};
+const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1,wallCap:0,wallUse:0,wallUseMin:3,wallUseLead:0,plans:0,planK:4,planDepth:1,planRootK:10,planAdj:0,evalV2:0,raceSolve:0};
 const WIN=30000,INF=32000,MAXP=64,TT_BITS=19,TT_MASK=(1<<TT_BITS)-1,TIMEOUT={};
-const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324);
+const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324),AD=new Int8Array(324);
 for(let a=0;a<81;a++){
 if(y(a)<8)NB[a*4]=a+9;
 if(y(a)>0)NB[a*4+1]=a-9;
 if(x(a)<8)NB[a*4+2]=a+1;
 if(x(a)>0)NB[a*4+3]=a-1;
 }
+AD.set(NB);
 const HW=new Uint8Array(64),VW=new Uint8Array(64);
 const Q=new Uint8Array(81),PD=new Int8Array(81),CONE=Array.from({length:(MAXP+2)*2},()=>new Uint8Array(81)),CL=Array.from({length:(MAXP+2)*2},()=>new Uint8Array(81)),CN=new Int16Array((MAXP+2)*2);
 const stamp=new Int32Array(128);let stampId=0;
@@ -101,14 +102,14 @@ function bfsGoal(out,pl){
 out.fill(99);let h=0,t=0;const base=pl?0:72;
 for(let k=0;k<9;k++){out[base+k]=0;Q[t++]=base+k}
 while(h<t){
-const a=Q[h++],da=out[a]+1;
-for(let d=0;d<4;d++){
-if(BLK[a*4+d])continue;
-const c=NB[a*4+d];
-if(c>=0&&out[c]===99){out[c]=da;Q[t++]=c}
+const a=Q[h++],da=out[a]+1,i=a<<2;
+let c=AD[i];if(c>=0&&out[c]===99){out[c]=da;Q[t++]=c}
+c=AD[i+1];if(c>=0&&out[c]===99){out[c]=da;Q[t++]=c}
+c=AD[i+2];if(c>=0&&out[c]===99){out[c]=da;Q[t++]=c}
+c=AD[i+3];if(c>=0&&out[c]===99){out[c]=da;Q[t++]=c}
 }
 }
-}
+// like bfsGoal, but stops as soon as the pawn cell and its move targets are settled (only those entries of `out` are valid)
 // cells lying on some shortest path of the pawn at p, given its goal distance map D
 function cone(ply,slot,p,D){
 const sl=ply*2+slot,mark=CONE[sl],list=CL[sl],lim=D[p];
@@ -117,11 +118,11 @@ while(h<t){
 const a=Q[h++];
 if(PD[a]+D[a]===lim){mark[a]=1;list[n++]=a}
 if(PD[a]>=lim)continue;
-for(let d=0;d<4;d++){
-if(BLK[a*4+d])continue;
-const c=NB[a*4+d];
-if(c>=0&&PD[c]===99){PD[c]=PD[a]+1;Q[t++]=c}
-}
+const pa=PD[a]+1,i=a<<2;
+let c=AD[i];if(c>=0&&PD[c]===99){PD[c]=pa;Q[t++]=c}
+c=AD[i+1];if(c>=0&&PD[c]===99){PD[c]=pa;Q[t++]=c}
+c=AD[i+2];if(c>=0&&PD[c]===99){PD[c]=pa;Q[t++]=c}
+c=AD[i+3];if(c>=0&&PD[c]===99){PD[c]=pa;Q[t++]=c}
 }
 CN[sl]=n;
 }
@@ -152,9 +153,13 @@ const o=w>>6,r=(w>>3)&7,c=w&7,k=r*8+c,a1=r*9+c,v=on?1:0;
 if(o===0){
 HW[k]=v;
 BLK[a1*4]=v;BLK[(a1+9)*4+1]=v;BLK[(a1+1)*4]=v;BLK[(a1+10)*4+1]=v;
+if(on){AD[a1*4]=-1;AD[(a1+9)*4+1]=-1;AD[(a1+1)*4]=-1;AD[(a1+10)*4+1]=-1}
+else{AD[a1*4]=a1+9;AD[(a1+9)*4+1]=a1;AD[(a1+1)*4]=a1+10;AD[(a1+10)*4+1]=a1+1}
 }else{
 VW[k]=v;
 BLK[a1*4+2]=v;BLK[(a1+1)*4+3]=v;BLK[(a1+9)*4+2]=v;BLK[(a1+10)*4+3]=v;
+if(on){AD[a1*4+2]=-1;AD[(a1+1)*4+3]=-1;AD[(a1+9)*4+2]=-1;AD[(a1+10)*4+3]=-1}
+else{AD[a1*4+2]=a1+1;AD[(a1+1)*4+3]=a1;AD[(a1+9)*4+2]=a1+10;AD[(a1+10)*4+3]=a1+9}
 }
 }
 // does wall w block an edge that lies on the shortest-path DAG of the pawn in `slot`?
@@ -170,8 +175,8 @@ const sl=ply*2+slot,m=CONE[sl],cl=CL[sl];
 for(let k=0;k<CN[sl];k++){
 const a=cl[k];
 for(let d=0;d<4;d++){
-const c=NB[a*4+d];
-if(c<0||BLK[a*4+d]||!m[c]||D[c]!==D[a]-1)continue;
+const c=AD[a*4+d];
+if(c<0||!m[c]||D[c]!==D[a]-1)continue;
 let w1,w2=-1;
 if(d<2){
 const r=Math.min(y(a),y(c)),cc=x(a);
@@ -182,8 +187,8 @@ const r=y(a),cc=Math.min(x(a),x(c));
 w1=64+r*8+cc;if(r>0)w2=64+(r-1)*8+cc;
 if(r===8)w1=w2,w2=-1;
 }
-if(stamp[w1]!==stampId&&structural(w1)){stamp[w1]=stampId;list[n++]=w1}
-if(w2>=0&&stamp[w2]!==stampId&&structural(w2)){stamp[w2]=stampId;list[n++]=w2}
+if(stamp[w1]!==stampId&&structural(w1)&&(!params.planAdj||nearWall(w1))){stamp[w1]=stampId;list[n++]=w1}
+if(w2>=0&&stamp[w2]!==stampId&&structural(w2)&&(!params.planAdj||nearWall(w2))){stamp[w2]=stampId;list[n++]=w2}
 }
 }
 return n;
@@ -201,6 +206,7 @@ if(u){dp[0][ply+1]=nT;dp[1][ply+1]=nU}else{dp[0][ply+1]=nU;dp[1][ply+1]=nT}
 return true;
 }
 
+const INV=new Float64Array(21);for(let i=1;i<=20;i++)INV[i]=1/i;
 function evalFor(t,ply){
 const u=1-t,a=pos[t],b=pos[u],Dt=t?dp[1][ply]:dp[0][ply],Du=t?dp[0][ply]:dp[1][ply];
 const own=effD(a,b,Dt),opp=effD(b,a,Du);
@@ -209,14 +215,117 @@ let lead=opp-own,wc=params.wallCap,v=lead*params.step+params.tempo+(wc?Math.min(
 if(params.lead2)v+=params.lead2*lead*(lead<0?-lead:lead);
 if(params.wallFirst)v+=params.wallFirst*(Math.min(nw[t],params.wallFirstN)-Math.min(nw[u],params.wallFirstN));
 if(params.tempoClose&&own<=3&&opp<=3)v+=params.tempoClose;
+if(params.evalV2)v+=params.evalV2*(INV[own<1?1:own>20?20:own]-INV[opp<1?1:opp>20?20:opp]);
 return v;
 }
 
+// walls in hand are only worth what they can still do: count the walls of side r that would lengthen the opponent's shortest path
+const UT=new Int16Array(200);
+function usefulWalls(r,ply){
+const o=1-r,Do=o?dp[1][ply]:dp[0][ply],b=pos[o],base=Do[b];
+stampId++;cone(ply,o,b,Do);
+const c=addCandidates(ply,o,Do,UT,0);let u=0;
+for(let k=0;k<c;k++){
+const w=UT[k];
+if(!wallMaps(w,r,ply))continue;
+const g=(o?dp[1][ply+1]:dp[0][ply+1])[b]-base;
+setWall(w,false);
+if(g>=1)u++;
+}
+return u;
+}
+// leaf evaluation: when one side holds a big wall lead but is behind in the race, credit only the walls that can still be used
+function evalLeaf(t,ply){
+const v=evalFor(t,ply);
+if(!params.wallUse)return v;
+const u=1-t,d=nw[t]-nw[u];
+const r=d>=params.wallUseMin?t:d<=-params.wallUseMin?u:-1;
+if(r<0)return v;
+const a=pos[r],b=pos[1-r],Dr=r?dp[1][ply]:dp[0][ply],Do=r?dp[0][ply]:dp[1][ply];
+if(effD(b,a,Do)-effD(a,b,Dr)>=params.wallUseLead)return v;
+const eff=Math.min(nw[r],usefulWalls(r,ply)),removed=Math.min(nw[r]-eff,d<0?-d:d)*params.wall;
+return r===t?v-removed:v+removed;
+}
+
+// "plans": walls that block an edge on ANY route whose length is at most `plans` steps over the shortest one (not only on shortest routes).
+// Such walls do nothing to the opponent's path now, but they cut the opponent's alternative plans and prepare barriers.
+const PW=new Int16Array(400),PSL=new Int8Array(400);
+function planCandidates(ply,u,Du,cap,out){
+const b=pos[u],lim=Du[b],sl=params.plans;let cnt=0;
+PD.fill(99);PD[b]=0;Q[0]=b;let h=0,tl=1;
+while(h<tl){
+const a=Q[h++];
+if(PD[a]>=lim+sl)continue;
+for(let d=0;d<4;d++){
+if(BLK[a*4+d])continue;
+const c=NB[a*4+d];
+if(c>=0&&PD[c]===99){PD[c]=PD[a]+1;Q[tl++]=c}
+}
+}
+for(let a=0;a<81;a++){
+if(PD[a]>=99)continue;
+for(let d=0;d<4;d++){
+if(BLK[a*4+d])continue;
+const c=NB[a*4+d];
+if(c<0)continue;
+const len=PD[a]+1+Du[c];
+if(len>lim+sl)continue;
+let w1,w2=-1;
+if(d<2){
+const r=Math.min(y(a),y(c)),cc=x(a);
+w1=r*8+cc;if(cc>0)w2=r*8+cc-1;
+if(cc===8)w1=w2,w2=-1;
+}else{
+const r=y(a),cc=Math.min(x(a),x(c));
+w1=64+r*8+cc;if(r>0)w2=64+(r-1)*8+cc;
+if(r===8)w1=w2,w2=-1;
+}
+const ex=len-lim;
+if(stamp[w1]!==stampId&&structural(w1)){stamp[w1]=stampId;PW[cnt]=w1;PSL[cnt]=ex;cnt++}
+if(w2>=0&&stamp[w2]!==stampId&&structural(w2)){stamp[w2]=stampId;PW[cnt]=w2;PSL[cnt]=ex;cnt++}
+}
+}
+// closest plans first
+let n=0;
+for(let e=0;e<=sl&&n<cap*4;e++)for(let k=0;k<cnt;k++)if(PSL[k]===e&&n<400)out[n++]=PW[k];
+return n;
+}
+function nearWall(w){
+const r=(w>>3)&7,c=w&7,R=params.planAdj;
+for(let rr=Math.max(0,r-R);rr<=Math.min(7,r+R);rr++)for(let cc=Math.max(0,c-R);cc<=Math.min(7,c+R);cc++){const k=rr*8+cc;if((HW[k]||VW[k])&&!(rr===r&&cc===c&&(w>>6)===0&&HW[k]&&false))return true}
+return false;
+}
+const PLT=new Int16Array(400);
+// exact pawn-race solver (no walls in hand): retrograde over (mover,a,b) on the current wall layout, cached per layout
+const RS_CACHE=new Map(),RS={nodes:0,calls:0,builds:0,buildMs:0};
+function raceTable(){
+RS.calls++;
+const kw=[0,0,0,0];
+for(let k=0;k<64;k++){if(HW[k])kw[k>>5]|=1<<(k&31);if(VW[k])kw[2+(k>>5)]|=1<<(k&31)}
+const key=kw.join(",");let T=RS_CACHE.get(key);if(T)return T;
+const t0=performance.now();RS.builds++;
+const N=13122,v=new Int8Array(N),d=new Int16Array(N),left=new Int8Array(N),head=new Int32Array(N).fill(-1),nxt=new Int32Array(N*6),src=new Int32Array(N*6),q=new Int32Array(N),pm=new Int8Array(8);
+let ne=0,qt=0;
+for(let t=0;t<2;t++)for(let a=0;a<81;a++)for(let b=0;b<81;b++){
+if(a===b||goalSq(a,t)||goalSq(b,1-t))continue;
+const k=t*6561+a*81+b,n=pawnMoves(a,b,pm);let win=false;
+for(let z=0;z<n;z++)if(goalSq(pm[z],t)){win=true;break}
+if(win){v[k]=1;d[k]=1;q[qt++]=k;continue}
+left[k]=n;
+for(let z=0;z<n;z++){const r=(1-t)*6561+b*81+pm[z];src[ne]=k;nxt[ne]=head[r];head[r]=ne++}
+}
+for(let h=0;h<qt;h++){const k=q[h];for(let e=head[k];e>=0;e=nxt[e]){const j=src[e];if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[j]=d[k]+1;q[qt++]=j}}}
+T={v,d};
+if(RS_CACHE.size>=64)RS_CACHE.clear();
+RS_CACHE.set(key,T);RS.buildMs+=performance.now()-t0;
+return T;
+}
 function node(t,depth,alpha,beta,ply,h1,h2){
 if((++nodes&511)===0&&performance.now()>endTime)throw TIMEOUT;
 const u=1-t,a=pos[t],b=pos[u],pm=PMB[ply],np=pawnMoves(a,b,pm);
 for(let k=0;k<np;k++)if(goalSq(pm[k],t))return WIN-ply;
-if(ply>=MAXP-1)return evalFor(t,ply);
+if(params.raceSolve&&!nw[0]&&!nw[1]){RS.nodes++;const T=raceTable(),k=t*6561+a*81+b,r=T.v[k];if(r===0)return 0;const sc=WIN-(ply+T.d[k]-1);return r>0?sc:-sc}
+if(ply>=MAXP-1)return evalLeaf(t,ply);
 pk1[ply]=h1;pk2[ply]=h2;
 const lw=lastWall[ply];
 for(let k=ply-2;k>=0&&k>=lw;k-=2)if(pk1[k]===h1&&pk2[k]===h2)return 0;
@@ -224,7 +333,7 @@ if(lw<0)for(let k=0;k<rootHist.length;k++)if(rootHist[k][0]===h1&&rootHist[k][1]
 if(depth<=0){
 const Du=t?dp[0][ply]:dp[1][ply];
 if(nw[t]&&effD(b,a,Du)<=1&&ply<MAXP-8)depth=1;
-else return evalFor(t,ply);
+else return evalLeaf(t,ply);
 }
 const idx=h1&TT_MASK;let ttm=-1;
 if(tk[idx]===h2&&tf[idx]>=0){
@@ -290,6 +399,18 @@ L[n]=100+w;S[n]=sc;n++;added++;
 }
 nw[t]++;
 }
+if(params.plans&&nw[t]&&depth>=params.planDepth){
+const pc=planCandidates(ply,u,Du,params.planK,PLT);let added=0;
+nw[t]--;
+for(let z=0;z<pc&&added<params.planK;z++){
+const w=PLT[z];
+if(!wallMaps(w,t,ply))continue;
+const sc=-evalFor(u,ply+1);
+setWall(w,false);
+L[n]=100+w;S[n]=sc;n++;added++;
+}
+nw[t]++;
+}
 let best=-INF,bestM=-1;const alpha0=alpha;
 for(let i=0;i<n;i++){
 let bi=i;for(let q=i+1;q<n;q++)if(S[q]>S[bi])bi=q;
@@ -334,7 +455,7 @@ for(let w=0;w<64;w++){if(HW[w]){h1^=Z1w[w];h2^=Z2w[w]}if(VW[w]){h1^=Z1w[64+w];h2
 return [h1,h2];
 }
 function loadState(s){
-BLK.fill(0);HW.fill(0);VW.fill(0);
+BLK.fill(0);AD.set(NB);HW.fill(0);VW.fill(0);
 for(const w of s.w){const o=w[0]==="V"?1:0,k=id(w.slice(1));setWall(o*64+y(k)*8+x(k),true)}
 pos[0]=s.p[0];pos[1]=s.p[1];nw[0]=s.n[0];nw[1]=s.n[1];
 }
@@ -384,6 +505,13 @@ const w=QW[z];
 if(stamp[w]===stampId||!structural(w))continue;
 stamp[w]=stampId;
 if(wallMaps(w,i,0)){setWall(w,false);L0.push({m:100+w,v:-INF})}
+}
+}
+if(params.plans){
+const pc=planCandidates(0,j,Du,params.planRootK,PLT);let added=0;
+for(let z=0;z<pc&&added<params.planRootK;z++){
+const w=PLT[z];
+if(wallMaps(w,i,0)){setWall(w,false);L0.push({m:100+w,v:-INF});added++}
 }
 }
 }
@@ -467,6 +595,6 @@ else a=decode(r.m);
 const why=level===0?"Practice":level===1?"Static evaluation":"Tactical search";
 return result(a,why,{depth:r.depth,nodes:r.nodes,checked:r.list.length,score:r.score});
 }
-return {fresh,choose,play,distances,moves,goal,name,id,walls,x,y,solve,route,dist,params,think,pawnMoves,loadState};
+return {RS,fresh,choose,play,distances,moves,goal,name,id,walls,x,y,solve,route,dist,params,think,pawnMoves,loadState};
 }
 if(typeof module!=="undefined")module.exports=engine;

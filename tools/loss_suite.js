@@ -1,6 +1,7 @@
 // Replays the positions from games the engine lost (data/losses/games.txt) and checks how an engine build does from them.
 //   node tools/loss_suite.js [msRed=100] [msBlue=250] [fromPly=5] [toPly=26] [stride=2]
-// PARAMS_A (JSON) overrides engine.params of the engine under test (Red). Blue is the stock engine (test/engine_v1.js) thinking
+// PARAMS_A (JSON) overrides engine.params of the engine under test (Red). BLUE_PARAMS (JSON) makes Blue a current-engine build with those
+// params (for example {"quiet":6} for an attacker that plays quiet walls); otherwise Blue is the stock engine (test/engine_v1.js) thinking
 // longer, as a stand-in for a strong human. Every position where the engine (player 1) was to move is played to the end once.
 // Prints the engine's score (win 1, draw 0.5) overall and per game.
 const fs = require("fs");
@@ -25,7 +26,8 @@ if (isMainThread) {
     });
   }
 } else {
-  const A = require("../engine.js")(), B = require("../test/engine_v1.js")();
+  const A = require("../engine.js")(), B = process.env.BLUE_PARAMS ? require("../engine.js")() : require("../test/engine_v1.js")();
+  if (process.env.BLUE_PARAMS) Object.assign(B.params, JSON.parse(process.env.BLUE_PARAMS));
   if (process.env.PARAMS_A) Object.assign(A.params, JSON.parse(process.env.PARAMS_A));
   const E = A, key = (s, t) => t + "|" + s.p + "|" + s.n + "|" + s.w.slice().sort().join("");
   const id = t => t.length === 2 ? E.id(t) : t;
