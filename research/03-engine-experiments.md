@@ -23,6 +23,7 @@
 | **faster search: one combined neighbour/blocked array, unrolled BFS** (1.7x nodes per second, identical moves) | **+45** (200 pairs, 100 ms), +26 (40 pairs, 1 s) | kept |
 | second search for the opponent with quiet walls before committing ("verify") | -40 vs -29 without it, against a quiet-wall opponent | no effect; left off |
 | **quiet wall candidates on by default** (6 per node, depth 2) on top of the faster search | +24 (600 games, 200 ms), +46 / +56 vs the original (400 games each) | small gain, kept; does not fix the loss positions |
+| **repertoire of 8 opening deviations** built from the lost games (tools/build_book.js), used only at exact positions | 43.9% vs 24.2% on the same 66 loss positions (circular: built on them) | helps only when the same openings repeat; by about move 13 those games are already lost for every candidate move |
 
 ## Findings
 

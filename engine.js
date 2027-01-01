@@ -58,7 +58,7 @@ for(let k of q)for(let j of rev[k])if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[
 return cache={g,v,d};
 }
 /* ---------- fast search core (typed arrays, make/unmake) ---------- */
-const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:6,quietDepth:2,quietRoot:1,wallCap:0,wallUse:0,wallUseMin:3,wallUseLead:0,plans:0,planK:4,planDepth:1,planRootK:10,planAdj:0,evalV2:0,raceSolve:0,verify:0,verifyK:3,verifyFrac:.4,verifyMargin:100,verifyP:{quiet:6,quietDepth:1,quietRoot:1}};
+const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:6,quietDepth:2,quietRoot:1,wallCap:0,wallUse:0,wallUseMin:3,wallUseLead:0,plans:0,planK:4,planDepth:1,planRootK:10,planAdj:0,evalV2:0,raceSolve:0,book:1,verify:0,verifyK:3,verifyFrac:.4,verifyMargin:100,verifyP:{quiet:6,quietDepth:1,quietRoot:1}};
 const WIN=30000,INF=32000,MAXP=64,TT_BITS=19,TT_MASK=(1<<TT_BITS)-1,TIMEOUT={};
 const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324),AD=new Int8Array(324);
 for(let a=0;a<81;a++){
@@ -574,6 +574,7 @@ loadState(s);
 return {...result,nodes,list:L0,done};
 }
 
+/*BOOK*/const BOOK={"1|31,49|9,10|HE3":"HE6","1|31,48|7,9|HE3HE4HG3VD4":"C6","1|31,48|6,8|HE3HE4HF5HG3VD4VG4":"VD2","1|31,48|8,10|HE3VE4":"HD5","1|33,56|6,8|HE3HE4HF5HG3VD4VG4":"HD6","1|42,57|5,7|HC5HE3HE4HE6HF5HG3VD4VG4":"HC6","1|40,48|9,10|HE3":"HE6","1|31,48|7,9|HD4HE3VC5VF4":"E6"};/*ENDBOOK*/
 function choose(s,i,ms=3000,level=3){
 let start=performance.now(),j=1-i,A=s.p[i],B=s.p[j],h=s.h[i];
 let available=moves(s,i),winning=available.find(a=>goal(a,i));
@@ -586,6 +587,10 @@ let cost=a=>distances(s)[i][a]*100+Math.min(65,repeat(a)*15+(a===h[h.length-2]?2
 let score=a=>-v[key+a]*(100000-d[key+a])*10000-cost(a);
 let a=available.sort((a,b)=>score(b)-score(a))[0],t=i*6561+A*81+B;
 return result(a,"Exact endgame",{outcome:v[t],plies:d[t]});
+}
+if(level===3&&params.book){
+const bk=BOOK[i+"|"+s.p+"|"+s.n+"|"+s.w.slice().sort().join("")];
+if(bk){const ba=/^\d+$/.test(bk)?+bk:(bk.length===2?id(bk):bk);const z=play(s,i,ba);if(typeof z!=="string")return result(ba,"Repertoire",{book:1})}
 }
 const maxDepth=level===0?1:level===1?1:level===2?3:40;
 const vf=level===3&&params.verify?params.verifyFrac:0;
