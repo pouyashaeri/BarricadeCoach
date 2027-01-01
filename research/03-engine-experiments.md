@@ -21,6 +21,8 @@
 | 1/distance evaluation term (300 / 750 / 1200) | +32 / +22 / +31 | no gain beyond the speedup |
 | exact pawn-race solver when no walls remain | +39 | no gain beyond the speedup |
 | **faster search: one combined neighbour/blocked array, unrolled BFS** (1.7x nodes per second, identical moves) | **+45** (200 pairs, 100 ms), +26 (40 pairs, 1 s) | kept |
+| second search for the opponent with quiet walls before committing ("verify") | -40 vs -29 without it, against a quiet-wall opponent | no effect; left off |
+| **quiet wall candidates on by default** (6 per node, depth 2) on top of the faster search | +24 (600 games, 200 ms), +46 / +56 vs the original (400 games each) | small gain, kept; does not fix the loss positions |
 
 ## Findings
 

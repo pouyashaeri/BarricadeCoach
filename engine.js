@@ -58,7 +58,7 @@ for(let k of q)for(let j of rev[k])if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[
 return cache={g,v,d};
 }
 /* ---------- fast search core (typed arrays, make/unmake) ---------- */
-const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1,wallCap:0,wallUse:0,wallUseMin:3,wallUseLead:0,plans:0,planK:4,planDepth:1,planRootK:10,planAdj:0,evalV2:0,raceSolve:0};
+const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:6,quietDepth:2,quietRoot:1,wallCap:0,wallUse:0,wallUseMin:3,wallUseLead:0,plans:0,planK:4,planDepth:1,planRootK:10,planAdj:0,evalV2:0,raceSolve:0,verify:0,verifyK:3,verifyFrac:.4,verifyMargin:100,verifyP:{quiet:6,quietDepth:1,quietRoot:1}};
 const WIN=30000,INF=32000,MAXP=64,TT_BITS=19,TT_MASK=(1<<TT_BITS)-1,TIMEOUT={};
 const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324),AD=new Int8Array(324);
 for(let a=0;a<81;a++){
@@ -588,7 +588,24 @@ let a=available.sort((a,b)=>score(b)-score(a))[0],t=i*6561+A*81+B;
 return result(a,"Exact endgame",{outcome:v[t],plies:d[t]});
 }
 const maxDepth=level===0?1:level===1?1:level===2?3:40;
-const r=think(s,i,level===2?Math.min(ms,750):ms,maxDepth);
+const vf=level===3&&params.verify?params.verifyFrac:0;
+const r=think(s,i,level===2?Math.min(ms,750):ms*(1-vf),maxDepth);
+if(vf&&r.list&&r.list.length>1&&Math.abs(r.score)<WIN-200){
+const top=r.list.slice().sort((p,q)=>q.v-p.v).slice(0,params.verifyK).filter(c=>c.v>=r.list.reduce((m,c2)=>Math.max(m,c2.v),-INF)-params.verifyMargin);
+if(top.length>1){
+const save={};for(const k in params.verifyP){save[k]=params[k];params[k]=params.verifyP[k]}
+let bestC=null,bestV=-INF;
+try{
+for(const c of top){
+const s2=play(s,i,decode(c.m));if(typeof s2==="string")continue;
+const o=think(s2,j,ms*vf/top.length,40);
+const val=Math.min(c.v,-o.score);
+if(val>bestV){bestV=val;bestC=c}
+}
+}finally{for(const k in save)params[k]=save[k]}
+if(bestC)r.m=bestC.m;
+}
+}
 let a;
 if(level===0){const top=r.list.slice(0,3);a=decode(top[Math.floor(Math.random()*top.length)].m)}
 else a=decode(r.m);
