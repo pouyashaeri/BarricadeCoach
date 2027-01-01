@@ -57,6 +57,7 @@ about 100 games the 95% interval is roughly +-70 Elo, so only large effects are 
 | extra value for the first 3 walls in hand (+40 / -40) | -6 / -12, noise |
 | bonus for the side to move when both pawns are within 3 steps (+40 / -40) | +12 / +17, noise |
 | quiet wall candidates (walls extending an existing wall line, 2 / 4 added per node) | +35 (80 pairs), -15 (150 pairs) / -19 (150 pairs) | noise; pooled about 0 |
+| cap on spare walls counted in the evaluation (3 / 4 / 5 / 6) | -213 / -213 / -57 / -23 (150 pairs each) | worse at 3 to 5, noise at 6; a flat cap is not the fix |
 | 10x more thinking time (1 s vs 100 ms) | about +67 Elo |
 
 The engine is close to a plateau: ten times more time buys only a modest gain, and simple weight or pruning changes do not

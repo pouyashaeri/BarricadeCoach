@@ -58,7 +58,7 @@ for(let k of q)for(let j of rev[k])if(!v[j]&&(v[k]<0||!--left[j])){v[j]=-v[k];d[
 return cache={g,v,d};
 }
 /* ---------- fast search core (typed arrays, make/unmake) ---------- */
-const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1};
+const params={step:100,tempo:30,wall:150,wallK:[99,14,10,8,7,6],lmr:0,lmrFrom:4,lead2:0,wallFirst:0,wallFirstN:3,tempoClose:0,quiet:0,quietDepth:1,quietRoot:1,wallCap:0};
 const WIN=30000,INF=32000,MAXP=64,TT_BITS=19,TT_MASK=(1<<TT_BITS)-1,TIMEOUT={};
 const NB=new Int8Array(324).fill(-1),BLK=new Uint8Array(324);
 for(let a=0;a<81;a++){
@@ -205,7 +205,7 @@ function evalFor(t,ply){
 const u=1-t,a=pos[t],b=pos[u],Dt=t?dp[1][ply]:dp[0][ply],Du=t?dp[0][ply]:dp[1][ply];
 const own=effD(a,b,Dt),opp=effD(b,a,Du);
 if(opp<=1&&!nw[t])return -(WIN-100);
-let lead=opp-own,v=lead*params.step+params.tempo+(nw[t]-nw[u])*params.wall;
+let lead=opp-own,wc=params.wallCap,v=lead*params.step+params.tempo+(wc?Math.min(nw[t],wc)-Math.min(nw[u],wc):nw[t]-nw[u])*params.wall;
 if(params.lead2)v+=params.lead2*lead*(lead<0?-lead:lead);
 if(params.wallFirst)v+=params.wallFirst*(Math.min(nw[t],params.wallFirstN)-Math.min(nw[u],params.wallFirstN));
 if(params.tempoClose&&own<=3&&opp<=3)v+=params.tempoClose;

@@ -14,6 +14,7 @@
 | extra value for the first 3 walls in hand (+40 / -40) | -6 / -12 | noise |
 | bonus for the side to move when both pawns are within 3 steps (+40 / -40) | +12 / +17 | noise |
 | quiet wall candidates (walls extending an existing wall line, 2 / 4 added per node) | +35 (80 pairs), -15 (150 pairs) / -19 (150 pairs) | noise; pooled about 0 |
+| cap on spare walls counted in the evaluation (3 / 4 / 5 / 6) | -213 / -213 / -57 / -23 (150 pairs each) | worse at 3 to 5, noise at 6; a flat cap is not the fix |
 | 10x more thinking time (1 s vs 100 ms) | about +67 | modest gain |
 
 ## Findings
@@ -24,6 +25,10 @@
 ## A blind spot found from a real game
 
 In a game the engine lost, the human built a line of walls (HE3, HC3, then HA3). HA3 blocks nothing on the opponent's current shortest path, and the engine only searches walls that do, so it never considered the move and played HC5, which lost about 5 steps (F4, F5 or HG5 would have held). With quiet candidates enabled the engine finds its own defence (HA5 restores the balance), but the 150-pair matches above show no overall strength gain, so the option (`engine.params.quiet`) stays off by default. Games the engine loses are collected and analysed with `tools/ingest_losses.js` (see [docs/WEEKLY_REVIEW.md](../docs/WEEKLY_REVIEW.md)).
+
+## What five more lost games showed
+
+In five games the engine lost to one human (tools/ingest_losses.js, saved in `data/losses/games.txt`), the engine rated itself 3 to 6 steps ahead for a long stretch while losing the race. It held 6 to 8 spare walls against the human's 0 to 2, and the evaluation credits each spare wall with 1.5 steps, so a wall lead hid a deficit of 6 or 7 steps in path length. Four of the five games share the opening `E2 E8 E3 E7 E4 E6 HE3 D6`. A flat cap on counted walls (`engine.params.wallCap`) did not help (table above), so the fix needs a smarter measure, for example valuing a wall by how much path it can actually add. `tools/loss_suite.js` replays the positions from lost games against a strong opponent as a second check.
 
 ## Property test
 
